@@ -2,14 +2,13 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro-paper.pages.dev/",
-    title: "AstroPaper",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
+    url: "https://tu-sitio.vercel.app/",
+    title: "Portafolio | Tristan Javier",
+    description: "Blog y Portafolio de programación enfocado en QA Automation y Desarrollo Backend.",
+    author: "Tristan Javier Cruz Hernandez",
     ogImage: "default-og.jpg",
-    lang: "en",
-    timezone: "Asia/Bangkok",
+    lang: "es",
+    timezone: "America/Mexico_City",
     dir: "ltr",
   },
   posts: {
@@ -23,16 +22,15 @@ export default defineAstroPaperConfig({
     showArchives: true,
     showBackButton: true,
     editPost: {
-      enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
+      enabled: false,
     },
     search: "pagefind",
   },
   socials: [
-    { name: "github",   url: "https://github.com/satnaing/astro-paper" },
-    { name: "x",        url: "https://x.com/username" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/username/" },
-    { name: "mail",     url: "mailto:yourmail@gmail.com" },
+    { name: "github",   url: "https://github.com/TristanHDZ1" },
+    { name: "linkedin", url: "https://www.linkedin.com/in/tristan-javier-cruz-hernandez-330217284/" },
+    { name: "mail",     url: "mailto:cruz.hernandez.javier40@gmail.com" },
+    { name: "whatsapp", url: "https://wa.me/525621312385" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
