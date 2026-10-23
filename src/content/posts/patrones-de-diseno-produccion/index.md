@@ -247,8 +247,3 @@ public class MainAWS {
 }
 ```
 
----
-
-## Conclusión
-
-Los patrones de diseño no son código rígido ni académico. Son herramientas conceptuales que garantizan **mantenibilidad, escalabilidad y legibilidad** en entornos de alto rendimiento. La próxima vez que veas un SDK de AWS, un sistema de notificaciones o una pasarela de pagos, ya sabes qué hay detrás.
