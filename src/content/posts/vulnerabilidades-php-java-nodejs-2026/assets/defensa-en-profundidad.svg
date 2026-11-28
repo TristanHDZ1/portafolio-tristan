@@ -1,0 +1,36 @@
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+  <rect x="0" y="0" width="700" height="260" fill="#f7fafc"/>
+
+  <rect x="20" y="100" width="110" height="50" fill="#dc2626" rx="6"/>
+  <text x="75" y="130" text-anchor="middle" fill="#fff" font-size="11">Entrada del usuario</text>
+
+  <line x1="130" y1="125" x2="165" y2="125" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="159,119 159,131 171,125" fill="#0b1324"/>
+
+  <rect x="171" y="100" width="110" height="50" fill="#f59e0b" rx="6"/>
+  <text x="226" y="120" text-anchor="middle" fill="#fff" font-size="10">Validar</text>
+  <text x="226" y="135" text-anchor="middle" fill="#fff" font-size="10">y sanear</text>
+
+  <line x1="281" y1="125" x2="316" y2="125" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="310,119 310,131 322,125" fill="#0b1324"/>
+
+  <rect x="322" y="100" width="110" height="50" fill="#0284c7" rx="6"/>
+  <text x="377" y="120" text-anchor="middle" fill="#fff" font-size="10">Consulta</text>
+  <text x="377" y="135" text-anchor="middle" fill="#fff" font-size="10">parametrizada</text>
+
+  <line x1="432" y1="125" x2="467" y2="125" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="461,119 461,131 473,125" fill="#0b1324"/>
+
+  <rect x="473" y="100" width="110" height="50" fill="#0d9488" rx="6"/>
+  <text x="528" y="120" text-anchor="middle" fill="#fff" font-size="10">Codificar</text>
+  <text x="528" y="135" text-anchor="middle" fill="#fff" font-size="10">la salida</text>
+
+  <line x1="583" y1="125" x2="618" y2="125" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="612,119 612,131 624,125" fill="#0b1324"/>
+
+  <rect x="624" y="100" width="56" height="50" fill="#0b1324" rx="6"/>
+  <text x="652" y="130" text-anchor="middle" fill="#fff" font-size="11">UI</text>
+
+  <text x="350" y="200" text-anchor="middle" font-size="11" fill="#5b6679">Defensa en profundidad: cada capa asume que la anterior puede fallar.</text>
+  <text x="350" y="218" text-anchor="middle" font-size="11" fill="#5b6679">Nunca confíes en una sola barrera.</text>
+</svg>

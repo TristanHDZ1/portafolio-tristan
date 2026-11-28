@@ -1,0 +1,45 @@
+<svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+  <rect x="0" y="0" width="700" height="460" fill="#f7fafc"/>
+
+  <!-- Start -->
+  <rect x="270" y="16" width="160" height="44" rx="22" fill="#0284c7"/>
+  <text x="350" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">INICIO</text>
+  <line x1="350" y1="60" x2="350" y2="90" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="344,84 356,84 350,96" fill="#0b1324"/>
+
+  <!-- Input -->
+  <rect x="250" y="92" width="200" height="46" fill="#ffffff" stroke="#0b1324" stroke-width="2"/>
+  <text x="350" y="120" text-anchor="middle" fill="#0b1324" font-size="14">leer n</text>
+  <line x1="350" y1="138" x2="350" y2="168" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="344,162 356,162 350,174" fill="#0b1324"/>
+
+  <!-- Decision -->
+  <polygon points="350,172 460,222 350,272 240,222" fill="#ffffff" stroke="#0b1324" stroke-width="2"/>
+  <text x="350" y="218" text-anchor="middle" fill="#0b1324" font-size="13">n % 2 == 0</text>
+  <text x="350" y="236" text-anchor="middle" fill="#0b1324" font-size="13">?</text>
+
+  <!-- yes branch -->
+  <line x1="460" y1="222" x2="540" y2="222" stroke="#0d9488" stroke-width="2"/>
+  <polygon points="534,217 534,227 546,222" fill="#0d9488"/>
+  <text x="500" y="212" text-anchor="middle" fill="#0d9488" font-size="12">sí</text>
+  <rect x="546" y="198" width="130" height="46" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="611" y="226" text-anchor="middle" fill="#0b1324" font-size="13">imprimir "par"</text>
+
+  <!-- no branch -->
+  <line x1="350" y1="272" x2="350" y2="302" stroke="#b45309" stroke-width="2"/>
+  <polygon points="344,296 356,296 350,308" fill="#b45309"/>
+  <text x="368" y="292" fill="#b45309" font-size="12">no</text>
+  <rect x="250" y="304" width="200" height="46" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="350" y="332" text-anchor="middle" fill="#0b1324" font-size="13">imprimir "impar"</text>
+
+  <!-- merge both branches down to END -->
+  <line x1="611" y1="244" x2="611" y2="400" stroke="#0b1324" stroke-width="2"/>
+  <line x1="350" y1="350" x2="350" y2="400" stroke="#0b1324" stroke-width="2"/>
+  <line x1="350" y1="400" x2="611" y2="400" stroke="#0b1324" stroke-width="2"/>
+  <line x1="480" y1="400" x2="480" y2="412" stroke="#0b1324" stroke-width="2"/>
+  <polygon points="474,406 486,406 480,418" fill="#0b1324"/>
+
+  <!-- End -->
+  <rect x="400" y="412" width="160" height="40" rx="20" fill="#0b1324"/>
+  <text x="480" y="437" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">FIN</text>
+</svg>

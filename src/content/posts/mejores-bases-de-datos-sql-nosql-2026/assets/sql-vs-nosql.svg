@@ -1,0 +1,38 @@
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+  <rect x="0" y="0" width="700" height="320" fill="#f7fafc"/>
+
+  <!-- SQL side -->
+  <text x="170" y="28" text-anchor="middle" fill="#0284c7" font-size="15" font-weight="bold">SQL (tabla "usuarios")</text>
+  <rect x="40" y="40" width="260" height="30" fill="#0284c7"/>
+  <text x="80" y="60" fill="#ffffff" font-size="11">id</text>
+  <text x="150" y="60" fill="#ffffff" font-size="11">nombre</text>
+  <text x="240" y="60" fill="#ffffff" font-size="11">email</text>
+
+  <rect x="40" y="70" width="260" height="30" fill="#ffffff" stroke="#0b1324"/>
+  <text x="80" y="90" fill="#0b1324" font-size="11">1</text>
+  <text x="150" y="90" fill="#0b1324" font-size="11">Ana</text>
+  <text x="220" y="90" fill="#0b1324" font-size="11">ana@mail.com</text>
+
+  <rect x="40" y="100" width="260" height="30" fill="#eef2f6" stroke="#0b1324"/>
+  <text x="80" y="120" fill="#0b1324" font-size="11">2</text>
+  <text x="150" y="120" fill="#0b1324" font-size="11">Luis</text>
+  <text x="220" y="120" fill="#0b1324" font-size="11">luis@mail.com</text>
+
+  <text x="170" y="160" text-anchor="middle" fill="#5b6679" font-size="11">Esquema fijo · filas y columnas · relaciones con JOIN</text>
+
+  <!-- divider -->
+  <line x1="350" y1="20" x2="350" y2="300" stroke="#e1e7ef" stroke-width="2"/>
+
+  <!-- NoSQL side -->
+  <text x="530" y="28" text-anchor="middle" fill="#0d9488" font-size="15" font-weight="bold">NoSQL (colección "usuarios")</text>
+
+  <rect x="400" y="42" width="260" height="110" fill="#ffffff" stroke="#0d9488" stroke-width="2" rx="6"/>
+  <text x="412" y="60" fill="#0b1324" font-size="11">{</text>
+  <text x="422" y="76" fill="#0b1324" font-size="11">"_id": "1",</text>
+  <text x="422" y="92" fill="#0b1324" font-size="11">"nombre": "Ana",</text>
+  <text x="422" y="108" fill="#0b1324" font-size="11">"direcciones": [ ... ],</text>
+  <text x="422" y="124" fill="#0b1324" font-size="11">"tags": ["vip", "beta"]</text>
+  <text x="412" y="140" fill="#0b1324" font-size="11">}</text>
+
+  <text x="530" y="178" text-anchor="middle" fill="#5b6679" font-size="11">Esquema flexible · documentos anidados · escala horizontal</text>
+</svg>

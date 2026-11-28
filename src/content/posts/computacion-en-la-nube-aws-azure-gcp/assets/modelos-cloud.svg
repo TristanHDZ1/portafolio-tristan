@@ -1,0 +1,48 @@
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+  <rect x="0" y="0" width="700" height="300" fill="#f7fafc"/>
+
+  <text x="60" y="24" font-size="12" fill="#5b6679">Responsabilidad del cliente ↓ · del proveedor ↑</text>
+
+  <!-- columns: On-prem, IaaS, PaaS, SaaS -->
+  <!-- On-prem -->
+  <text x="100" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1324">On-Premise</text>
+  <rect x="40" y="60" width="120" height="26" fill="#0284c7"/><text x="100" y="77" text-anchor="middle" fill="#fff" font-size="10">Aplicación</text>
+  <rect x="40" y="86" width="120" height="26" fill="#0284c7"/><text x="100" y="103" text-anchor="middle" fill="#fff" font-size="10">Datos</text>
+  <rect x="40" y="112" width="120" height="26" fill="#0284c7"/><text x="100" y="129" text-anchor="middle" fill="#fff" font-size="10">Runtime</text>
+  <rect x="40" y="138" width="120" height="26" fill="#0284c7"/><text x="100" y="155" text-anchor="middle" fill="#fff" font-size="10">Middleware</text>
+  <rect x="40" y="164" width="120" height="26" fill="#0284c7"/><text x="100" y="181" text-anchor="middle" fill="#fff" font-size="10">SO</text>
+  <rect x="40" y="190" width="120" height="26" fill="#0284c7"/><text x="100" y="207" text-anchor="middle" fill="#fff" font-size="10">Virtualización</text>
+  <rect x="40" y="216" width="120" height="26" fill="#0284c7"/><text x="100" y="233" text-anchor="middle" fill="#fff" font-size="10">Servidores/Red</text>
+
+  <!-- IaaS -->
+  <text x="260" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1324">IaaS</text>
+  <rect x="200" y="60" width="120" height="26" fill="#0284c7"/><text x="260" y="77" text-anchor="middle" fill="#fff" font-size="10">Aplicación</text>
+  <rect x="200" y="86" width="120" height="26" fill="#0284c7"/><text x="260" y="103" text-anchor="middle" fill="#fff" font-size="10">Datos</text>
+  <rect x="200" y="112" width="120" height="26" fill="#0284c7"/><text x="260" y="129" text-anchor="middle" fill="#fff" font-size="10">Runtime</text>
+  <rect x="200" y="138" width="120" height="26" fill="#0284c7"/><text x="260" y="155" text-anchor="middle" fill="#fff" font-size="10">Middleware</text>
+  <rect x="200" y="164" width="120" height="26" fill="#0284c7"/><text x="260" y="181" text-anchor="middle" fill="#fff" font-size="10">SO</text>
+  <rect x="200" y="190" width="120" height="26" fill="#0d9488"/><text x="260" y="207" text-anchor="middle" fill="#fff" font-size="10">Virtualización ☁</text>
+  <rect x="200" y="216" width="120" height="26" fill="#0d9488"/><text x="260" y="233" text-anchor="middle" fill="#fff" font-size="10">Servidores/Red ☁</text>
+
+  <!-- PaaS -->
+  <text x="420" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1324">PaaS</text>
+  <rect x="360" y="60" width="120" height="26" fill="#0284c7"/><text x="420" y="77" text-anchor="middle" fill="#fff" font-size="10">Aplicación</text>
+  <rect x="360" y="86" width="120" height="26" fill="#0284c7"/><text x="420" y="103" text-anchor="middle" fill="#fff" font-size="10">Datos</text>
+  <rect x="360" y="112" width="120" height="26" fill="#0d9488"/><text x="420" y="129" text-anchor="middle" fill="#fff" font-size="10">Runtime ☁</text>
+  <rect x="360" y="138" width="120" height="26" fill="#0d9488"/><text x="420" y="155" text-anchor="middle" fill="#fff" font-size="10">Middleware ☁</text>
+  <rect x="360" y="164" width="120" height="26" fill="#0d9488"/><text x="420" y="181" text-anchor="middle" fill="#fff" font-size="10">SO ☁</text>
+  <rect x="360" y="190" width="120" height="26" fill="#0d9488"/><text x="420" y="207" text-anchor="middle" fill="#fff" font-size="10">Virtualización ☁</text>
+  <rect x="360" y="216" width="120" height="26" fill="#0d9488"/><text x="420" y="233" text-anchor="middle" fill="#fff" font-size="10">Servidores/Red ☁</text>
+
+  <!-- SaaS -->
+  <text x="580" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1324">SaaS</text>
+  <rect x="520" y="60" width="120" height="26" fill="#0d9488"/><text x="580" y="77" text-anchor="middle" fill="#fff" font-size="10">Aplicación ☁</text>
+  <rect x="520" y="86" width="120" height="26" fill="#0d9488"/><text x="580" y="103" text-anchor="middle" fill="#fff" font-size="10">Datos ☁</text>
+  <rect x="520" y="112" width="120" height="26" fill="#0d9488"/><text x="580" y="129" text-anchor="middle" fill="#fff" font-size="10">Runtime ☁</text>
+  <rect x="520" y="138" width="120" height="26" fill="#0d9488"/><text x="580" y="155" text-anchor="middle" fill="#fff" font-size="10">Middleware ☁</text>
+  <rect x="520" y="164" width="120" height="26" fill="#0d9488"/><text x="580" y="181" text-anchor="middle" fill="#fff" font-size="10">SO ☁</text>
+  <rect x="520" y="190" width="120" height="26" fill="#0d9488"/><text x="580" y="207" text-anchor="middle" fill="#fff" font-size="10">Virtualización ☁</text>
+  <rect x="520" y="216" width="120" height="26" fill="#0d9488"/><text x="580" y="233" text-anchor="middle" fill="#fff" font-size="10">Servidores/Red ☁</text>
+
+  <text x="350" y="270" text-anchor="middle" font-size="11" fill="#5b6679">🔵 Lo gestionas tú &#160;&#160;&#160; 🟢 Lo gestiona el proveedor (☁)</text>
+</svg>

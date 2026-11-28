@@ -136,3 +136,27 @@ public class Grafo {
     }
 }
 ```
+
+## BFS vs. DFS: ventajas y desventajas
+
+No hay un recorrido "mejor" en absoluto — depende de qué estés buscando:
+
+| | BFS (Cola) | DFS (Pila / Recursión) |
+|---|---|---|
+| **Ventaja** | Garantiza el camino más corto en grafos no ponderados; ideal para "¿qué tan cerca está X de Y?" | Usa menos memoria en grafos muy anchos (no guarda un nivel entero en memoria); natural para explorar "hasta el fondo" (dependencias, backtracking) |
+| **Desventaja** | Puede consumir mucha memoria en grafos muy anchos, porque guarda en la cola todos los nodos de cada nivel | No garantiza el camino más corto; puede explorar rutas muy largas antes de encontrar la solución |
+| **Úsalo cuando...** | Redes sociales ("amigos de amigos a distancia 2"), rutas con el mismo costo por arista | Resolver laberintos, detectar ciclos, ordenar dependencias (orden topológico) |
+
+## Errores comunes al trabajar con grafos
+
+- **Olvidar marcar nodos como visitados:** en un grafo **cíclico**, no llevar un `Set<Integer> visitados` provoca que el recorrido entre en un **bucle infinito**, repitiendo el mismo ciclo de nodos para siempre.
+- **DFS recursivo en grafos muy profundos:** una implementación recursiva de DFS puede causar un `StackOverflowError` en Java (o `RecursionError` en Python) si la profundidad supera el límite de la pila de llamadas. Para grafos muy grandes, usa una **pila explícita** (`Deque<Integer>`) en vez de recursión real.
+- **Confundir "no hay camino" con "error":** en un grafo dirigido, que `recorridoBFS` no alcance ciertos nodos no es un bug — significa que no existe ninguna arista que lleve hasta ahí desde el nodo de inicio. Es información válida, no una falla del algoritmo.
+- **Usar Matriz de Adyacencia por costumbre:** si tu grafo es disperso (pocas conexiones por nodo, como una red social real), una matriz desperdicia memoria en O(V²) para representar relaciones que, en la práctica, son O(V + E).
+
+## Recursos oficiales
+
+- [Java Collections Framework — Javadoc](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html) — documentación de `HashMap`, `Queue` y `LinkedList` usadas en este artículo.
+- [Visualgo — Graph Traversal](https://visualgo.net/en/graphds) — visualización interactiva de BFS y DFS paso a paso.
+
+Para entender formalmente por qué BFS es O(V + E) y cuándo un algoritmo se vuelve impráctico a escala, el siguiente paso es el artículo de [análisis de algoritmos y complejidad](/posts/analisis-de-algoritmos-y-complejidad/analisis-de-algoritmos-y-complejidad/).

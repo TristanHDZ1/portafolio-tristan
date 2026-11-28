@@ -247,3 +247,29 @@ public class MainAWS {
 }
 ```
 
+---
+
+## Ventajas y desventajas de usar patrones de diseño
+
+| Ventajas | Desventajas |
+|---|---|
+| Vocabulario común: decir "aquí usamos Strategy" comunica una intención completa en una sola palabra a cualquier ingeniero que conozca el patrón | Aplicar un patrón donde no hace falta añade capas de indirección que **complican** el código sin resolver ningún problema real |
+| Flexibilidad probada: son soluciones que la industria ya validó contra errores comunes de diseño | Sobre-ingeniería: convertir un simple `if/else` en una jerarquía de Strategy con 3 clases para dos casos que nunca van a cambiar |
+| Facilitan el cambio futuro (nuevo medio de pago, nueva pasarela) sin tocar código existente (principio Open/Closed) | Curva de aprendizaje para desarrolladores junior, que pueden tardar más en entender una indirección que un código directo |
+
+> **Cómo saber si te estás sobre-ingenierizando:** si para explicar tu solución necesitas dibujar un diagrama de 5 clases para resolver un problema que un `if` de 3 líneas resolvería igual de bien **y ese comportamiento no tiene ninguna señal real de ir a cambiar**, probablemente sobra el patrón. Los patrones existen para manejar **variación real y esperada**, no por "verse profesional".
+
+## Errores comunes al aplicar patrones
+
+- **Patrón por moda, no por necesidad:** implementar Observer para un evento que solo tiene un suscriptor y nunca tendrá más. Un simple llamado directo a función resuelve lo mismo sin la complejidad de un sistema de publicación/suscripción.
+- **Singleton como solución a "variables globales":** el patrón Singleton se abusa frecuentemente para esconder el problema real de que el diseño necesita estado compartido global, lo cual dificulta las pruebas unitarias (no puedes aislar ni "resetear" fácilmente un Singleton entre tests).
+- **Mezclar responsabilidades dentro del patrón:** un `Builder` que, además de construir el objeto, también lo persiste en base de datos o dispara una notificación por correo — mezcla construcción con efectos secundarios, rompiendo el propósito original del patrón.
+- **No documentar el "por qué":** nombrar una clase `PaymentStrategyImpl` sin un comentario o documentación que explique qué problema resuelve obliga a cualquier compañero nuevo a inferir la intención completa solo leyendo código.
+
+## Recursos oficiales
+
+- [Refactoring Guru — Design Patterns](https://refactoring.guru/design-patterns) — catálogo visual completo con ejemplos en múltiples lenguajes.
+- [Gang of Four — Design Patterns (resumen)](https://en.wikipedia.org/wiki/Design_Patterns) — el libro fundacional que catalogó por primera vez estos 23 patrones.
+
+Estos patrones nacen directamente de los pilares de la [Programación Orientada a Objetos](/posts/programacion-orientada-a-objetos/programacion-orientada-a-objetos/). Si esa base no está clara todavía, es un excelente siguiente paso.
+

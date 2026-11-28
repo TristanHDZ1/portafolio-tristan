@@ -147,3 +147,24 @@ if __name__ == "__main__":
     demostrar_pila()
     demostrar_cola()
 ```
+
+## Errores comunes al usar Pilas y Colas
+
+- **Usar una lista normal como Cola en Python o JavaScript:** `lista.pop(0)` en Python y `array.shift()` en JavaScript **parecen** O(1), pero no lo son — ambos desplazan todos los elementos restantes una posición, costando **O(N)** cada vez. Usa `collections.deque` en Python, o una estructura de cola real (o al menos un índice de "cabeza" en vez de desplazar el arreglo) en JavaScript.
+- **No validar pila/cola vacía antes de leer:** llamar `pop()` o `peek()` sobre una estructura vacía lanza una excepción (`EmptyStackException` en Java, `IndexError` en Python). Siempre valida con `isEmpty()` primero si no estás seguro del estado.
+- **Recursión sin caso base, agotando el Call Stack real:** toda llamada recursiva sin condición de salida clara eventualmente provoca un `StackOverflowError` — es, literalmente, la Pila de llamadas de tu programa llenándose hasta desbordar.
+- **Usar una Pila cuando el orden que necesitas es FIFO (o viceversa):** un error conceptual común es implementar un sistema de tickets de soporte con una Pila — el último ticket en llegar se atendería primero, dejando a los primeros clientes esperando indefinidamente. Si el orden de llegada importa, es una Cola.
+
+## Ventajas y desventajas frente a otras estructuras
+
+| | Pila / Cola | Lista genérica (`ArrayList`/`list`) |
+|---|---|---|
+| **Ventaja** | Operaciones O(1) garantizadas al forzar un único punto de entrada/salida; el código que las usa es más fácil de razonar (no puedes "hacer trampa" accediendo al medio) | Acceso aleatorio a cualquier posición en O(1) |
+| **Desventaja** | No puedes acceder ni modificar elementos intermedios directamente — es una restricción intencional | Si alguien inserta o elimina en una posición arbitraria por error, rompe cualquier invariante de orden que necesitaras |
+
+## Recursos oficiales
+
+- [Java Deque Interface — Javadoc](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html) — la interfaz recomendada en Java moderno para pilas y colas (preferida sobre la clase legacy `Stack`).
+- [Python `collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque) — documentación oficial, incluyendo su complejidad por operación.
+
+Con las estructuras lineales dominadas, el siguiente artículo conecta todo esto con una pregunta más amplia: [cómo medir formalmente qué tan rápido (o lento) es tu algoritmo](/posts/analisis-de-algoritmos-y-complejidad/analisis-de-algoritmos-y-complejidad/).
