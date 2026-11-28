@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import IconEdit from "@/assets/icons/IconEdit.svg";
-import { useTranslations } from "@/i18n";
-import config from "@/config";
+import { useTranslations } from "@/infrastructure/i18n";
+import config from "@/infrastructure/config";
 
 type Props = {
   hideEditPost?: CollectionEntry<"posts">["data"]["hideEditPost"];

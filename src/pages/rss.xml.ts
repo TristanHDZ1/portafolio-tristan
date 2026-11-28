@@ -1,8 +1,8 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
-import { getSortedPosts } from "@/utils/getSortedPosts";
-import { getPostUrl } from "@/utils/getPostPaths";
-import config from "@/config";
+import { getSortedPosts } from "@/infrastructure/utils/getSortedPosts";
+import { getPostUrl } from "@/infrastructure/utils/getPostPaths";
+import config from "@/infrastructure/config";
 
 export async function GET() {
   const posts = await getCollection("posts");

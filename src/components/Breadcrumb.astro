@@ -1,8 +1,8 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { stripBase, stripLocale } from "@/utils/withBase";
-import { useTranslations } from "@/i18n";
-import config from "@/config";
+import { stripBase, stripLocale } from "@/infrastructure/utils/withBase";
+import { useTranslations } from "@/infrastructure/i18n";
+import config from "@/infrastructure/config";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);

@@ -1,0 +1,209 @@
+/* ===== Wide container for homepage showcase sections ===== */
+@utility max-w-wide {
+  @apply max-w-6xl;
+}
+
+@utility wide-layout {
+  @apply max-w-wide mx-auto w-full px-4 sm:px-6;
+}
+
+/* ===== Gradient text / surfaces ===== */
+@utility text-gradient-brand {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility surface-card {
+  @apply bg-surface border-border rounded-2xl border;
+}
+
+/* ===== Reveal-on-scroll ===== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Ambient gradient glow (hero background) ===== */
+.ambient-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 140%;
+  background: radial-gradient(
+      45% 35% at 20% 15%,
+      color-mix(in srgb, var(--accent) 35%, transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      40% 35% at 85% 30%,
+      color-mix(in srgb, var(--accent-2) 30%, transparent) 0%,
+      transparent 100%
+    );
+  filter: blur(40px);
+  pointer-events: none;
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 3%, 0) scale(1.05);
+  }
+}
+
+/* ===== Tech stack marquee ===== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-group:hover ~ .marquee-track,
+.marquee-group:hover {
+  animation-play-state: paused;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+/* ===== Draggable project cards ===== */
+.drag-card {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+
+.drag-card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+  box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--accent) 35%, black 15%);
+  z-index: 30;
+}
+
+/* ===== Pinned timeline =====
+   Baseline (no JS, reduced motion, narrow viewport): panels are plain
+   stacked, fully visible sections — a perfectly valid, accessible layout.
+   Enhanced (.is-pinned, added by JS only when it can run the scrubbed
+   version): the stage becomes sticky and panels cross-fade as you scroll
+   through the wrapper's extra height. */
+.pin-wrapper {
+  position: relative;
+}
+
+.pin-panel {
+  opacity: 1;
+  transform: none;
+}
+
+.pin-wrapper.is-pinned .pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.pin-wrapper.is-pinned .pin-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+  pointer-events: none;
+}
+
+.pin-wrapper.is-pinned .pin-panel.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.pin-progress-bar {
+  transform: scaleX(var(--pin-progress, 0));
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+
+/* ===== Reduced motion & no-JS fallbacks ===== */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ambient-glow {
+    animation: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .drag-card {
+    transition: none;
+  }
+}
+
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.no-js .pin-panel {
+  opacity: 1;
+  transform: none;
+  position: static;
+  pointer-events: auto;
+}

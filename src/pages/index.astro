@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconRss from "@/assets/icons/IconRss.svg";
@@ -9,9 +10,12 @@ import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import { getSortedPosts } from "@/utils/getSortedPosts";
-import { useTranslations } from "@/i18n";
-import config from "@/config";
+import { getSortedPosts } from "@/infrastructure/utils/getSortedPosts";
+import { useTranslations } from "@/infrastructure/i18n";
+import config from "@/infrastructure/config";
+import { stack, skillGroups, competencies } from "@/core/profile";
+import { projects } from "@/core/projects";
+import profilePhoto from "@/assets/images/profile/tristan-profile.jpg";
 
 const { socials, posts: postsConfig } = config;
 
@@ -27,110 +31,427 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
 <Layout>
   <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout my-1"
-  >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Hola, soy Tristan 
-      </h1>
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+  <main id="main-content" data-layout="index" data-home-path={homePath}>
+    <!-- ============================ HERO ============================ -->
+    <section
+      id="hero"
+      class="relative overflow-hidden border-b border-border pt-14 pb-20 sm:pt-20 sm:pb-28"
+    >
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="wide-layout relative grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div data-reveal>
+          <span
+            class="border-border bg-surface/60 text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs tracking-wide uppercase backdrop-blur"
+          >
+            <span class="bg-accent-2 relative flex size-2 rounded-full">
+              <span class="bg-accent-2 absolute inline-flex size-full animate-ping rounded-full opacity-75"></span>
+            </span>
+            Disponible para colaborar
+          </span>
 
-      <p>
-        Ingeniero de software especializado en <strong>QA Automation</strong> y <strong>Desarrollo Backend</strong>.
-        Trabajo con Java, Spring Boot y herramientas de pruebas automatizadas para construir software confiable.
-      </p>
-      <p class="mt-2">
-        Puedes contactarme por{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href="mailto:cruz.hernandez.javier40@gmail.com"
-        >
-          correo
-        </LinkButton>
-        {" "}o conectar en{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href="https://www.linkedin.com/in/tristan-javier-cruz-hernandez-330217284/"
-        >
-          LinkedIn
-        </LinkButton>.
-      </p>
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
-            <Socials />
+          <h1 class="mt-6 text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">
+            Tristan Javier
+            <span class="text-gradient-brand block">Cruz Hernández.</span>
+          </h1>
+
+          <p class="text-muted-foreground mt-3 text-base sm:text-lg">
+            Ingeniero de software · QA Automation & Backend
+          </p>
+
+          <p class="text-foreground/90 mt-5 max-w-xl text-balance">
+            Construyo software confiable: automatizo pruebas end-to-end,
+            diseño APIs seguras con Spring Boot y documento todo para que
+            otros equipos puedan heredar el código sin miedo.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <LinkButton
+              href="#proyectos"
+              class="bg-gradient-brand text-accent-foreground rounded-full px-5 py-2.5 font-medium shadow-lg shadow-accent/20 transition-transform hover:scale-[1.03]"
+            >
+              Ver proyectos
+              <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
+            </LinkButton>
+            <LinkButton
+              href="mailto:cruz.hernandez.javier40@gmail.com"
+              class="border-border hover:border-accent rounded-full border px-5 py-2.5 font-medium transition-colors"
+            >
+              Hablemos
+            </LinkButton>
+            <a
+              target="_blank"
+              href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+              class="text-muted-foreground hover:text-accent inline-flex p-2"
+              aria-label="RSS Feed"
+              title="RSS Feed"
+            >
+              <IconRss width={18} height={18} class="stroke-current rtl:-rotate-90" />
+              <span class="sr-only">RSS Feed</span>
+            </a>
           </div>
-        )
-      }
+
+          {
+            socials.length > 0 && (
+              <div class="mt-8 flex max-sm:flex-col sm:items-center">
+                <div class="text-muted-foreground me-2 mb-1 text-sm whitespace-nowrap sm:mb-0">
+                  {t.home.socialLinks}:
+                </div>
+                <Socials />
+              </div>
+            )
+          }
+
+          <dl class="border-border text-muted-foreground mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-sm">
+            <div><dt class="sr-only">Ubicación</dt><dd>Ixtapaluca, Edo. Méx. · Remoto</dd></div>
+            <div><dt class="sr-only">Rol</dt><dd>Portafolio · 2026</dd></div>
+            <div><dt class="sr-only">Disponibilidad</dt><dd>Disponible para colaborar</dd></div>
+          </dl>
+        </div>
+
+        <div
+          class="border-border bg-surface/80 hidden rounded-2xl border p-5 font-mono text-xs leading-relaxed shadow-2xl shadow-accent/10 backdrop-blur lg:block"
+          data-reveal
+          style="--reveal-delay: .15s"
+          aria-hidden="true"
+        >
+          <div class="mb-3 flex items-center gap-1.5">
+            <span class="size-2.5 rounded-full bg-red-400/70"></span>
+            <span class="size-2.5 rounded-full bg-yellow-400/70"></span>
+            <span class="size-2.5 rounded-full bg-green-400/70"></span>
+            <span class="text-muted-foreground ms-auto">engineer.ts</span>
+          </div>
+          <pre class="overflow-x-auto"><code><span class="text-muted-foreground">1</span>  <span class="text-accent-2">const</span> dev = {"{"}
+<span class="text-muted-foreground">2</span>    stack: [<span class="text-accent">'java'</span>, <span class="text-accent">'spring boot'</span>, <span class="text-accent">'react'</span>],
+<span class="text-muted-foreground">3</span>    enfoque: <span class="text-accent">'testing + backend'</span>,
+<span class="text-muted-foreground">4</span>    metodo: [<span class="text-accent">'medir'</span>, <span class="text-accent">'construir'</span>, <span class="text-accent">'iterar'</span>],
+<span class="text-muted-foreground">5</span>    entrega: <span class="text-accent-2">async</span> (idea) =&gt; {"{"}
+<span class="text-muted-foreground">6</span>      <span class="text-accent-2">const</span> plan = <span class="text-accent-2">await</span> investigar(idea);
+<span class="text-muted-foreground">7</span>      <span class="text-accent-2">return</span> construir(plan, {"{"} pruebas: <span class="text-accent-2">true</span> {"}"});
+<span class="text-muted-foreground">8</span>    {"}"},
+<span class="text-muted-foreground">9</span>  {"}"};</code></pre>
+          <div class="border-border text-muted-foreground mt-3 flex items-center justify-between border-t pt-2">
+            <span>Compilado · 0 errores</span>
+            <span class="flex items-center gap-1.5">
+              <span class="bg-accent-2 size-1.5 rounded-full"></span>
+              En línea
+            </span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <!-- ========================= STACK MARQUEE ========================= -->
+    <section class="border-border bg-muted/30 border-b py-5" aria-label="Stack tecnológico">
+      <div class="marquee-fade overflow-hidden">
+        <div class="marquee-track">
+          {
+            [...stack, ...stack].map(item => (
+              <span class="text-muted-foreground mx-6 inline-flex items-center gap-6 text-sm font-medium tracking-wide whitespace-nowrap uppercase">
+                {item}
+                <span class="bg-accent/60 inline-block size-1 rounded-full" />
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </section>
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <div class="wide-layout">
+      <!-- ============================ PERFIL ============================ -->
+      <section id="perfil" class="py-16 sm:py-24">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase" data-reveal>
+          Quién soy
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" data-reveal>
+          Perfil
+        </h2>
 
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
+        <div class="mt-10 grid gap-10 lg:grid-cols-[260px_1fr]">
+          <div data-reveal>
+            <Image
+              src={profilePhoto}
+              alt="Tristan Javier Cruz Hernández"
+              width={400}
+              height={400}
+              class="border-border aspect-square w-full rounded-3xl border object-cover object-top shadow-lg shadow-accent/10"
+            />
+            <dl class="text-muted-foreground mt-5 space-y-2 text-sm">
+              <div class="flex justify-between gap-4">
+                <dt class="font-medium">Ubicación</dt>
+                <dd>Ixtapaluca, Edo. Méx.</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="font-medium">Educación</dt>
+                <dd class="text-right">Ing. en Computación · UNAM</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="font-medium">Promedio</dt>
+                <dd>9.0 / 10</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <p class="text-lg text-balance" data-reveal>
+              Estudiante de <strong>Ingeniería en Computación</strong> en la
+              UNAM (FES Aragón), octavo semestre, con promedio de
+              <strong> 9.0</strong>. Combino experiencia práctica en{" "}
+              <strong>QA Automation</strong> con una base sólida en{" "}
+              <strong>desarrollo backend</strong>: diseño APIs seguras,
+              automatizo pruebas E2E con Serenity BDD y Cucumber, y construyo
+              sistemas que otros equipos pueden mantener con confianza.
+            </p>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              {
+                skillGroups.map((group, i) => (
+                  <div
+                    class="surface-card p-4"
+                    data-reveal
+                    style={`--reveal-delay: ${(i % 4) * 0.08 + 0.1}s`}
+                  >
+                    <p class="text-accent text-xs font-semibold tracking-wide uppercase">
+                      {group.title}
+                    </p>
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                      {group.items.map(item => (
+                        <span class="bg-muted text-foreground/90 rounded-full px-2.5 py-1 text-xs">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              {
+                competencies.map((c, i) => (
+                  <div
+                    class="border-border border-t pt-4"
+                    data-reveal
+                    style={`--reveal-delay: ${i * 0.1}s`}
+                  >
+                    <p class="font-semibold">{c.title}</p>
+                    <p class="text-muted-foreground mt-1 text-sm">{c.body}</p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="mt-8" data-reveal>
+              <LinkButton
+                href={getRelativeLocaleUrl(locale, "about")}
+                class="hover:text-accent underline decoration-dashed underline-offset-4"
+              >
+                Ver CV completo
+                <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
+              </LinkButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= TRAYECTORIA (pinned) ========================= -->
+      <section id="trayectoria" class="border-border border-t py-16 sm:py-24">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase" data-reveal>
+          Línea de tiempo
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" data-reveal>
+          Trayectoria
+        </h2>
+
+        <div class="pin-wrapper mt-10" data-pin-wrapper>
+          <div class="pin-stage">
+            <div class="grid w-full gap-10 lg:grid-cols-[auto_1fr]">
+              <div class="flex gap-3 lg:flex-col" aria-hidden="true">
+                <span data-pin-dot class="bg-accent size-2.5 shrink-0 rounded-full transition-colors"></span>
+                <span data-pin-dot class="bg-border size-2.5 shrink-0 rounded-full transition-colors"></span>
+                <span data-pin-dot class="bg-border size-2.5 shrink-0 rounded-full transition-colors"></span>
+              </div>
+
+              <div class="relative min-h-[18rem]">
+                <article data-pin-panel class="pin-panel w-full">
+                  <p class="text-muted-foreground text-sm font-medium">Ago 2022 — Presente</p>
+                  <h3 class="mt-1 text-2xl font-bold">Ingeniería en Computación · UNAM</h3>
+                  <p class="text-muted-foreground mt-3 max-w-xl">
+                    FES Aragón. Formación en desarrollo de software robusto,
+                    arquitectura backend, patrones de diseño y estándares de
+                    calidad. Proyecto destacado: E-Commerce Vintage.
+                  </p>
+                  <p class="text-gradient-brand mt-6 text-5xl leading-none font-bold">
+                    <span data-count-to="9" data-count-suffix=".0">0.0</span>
+                  </p>
+                  <p class="text-muted-foreground mt-2 text-sm">Promedio general</p>
+                </article>
+
+                <article data-pin-panel class="pin-panel w-full">
+                  <p class="text-muted-foreground text-sm font-medium">Dic 2023 — Abr 2026</p>
+                  <h3 class="mt-1 text-2xl font-bold">Tester en Dicio</h3>
+                  <p class="text-muted-foreground mt-3 max-w-xl">
+                    Automatización E2E con Serenity BDD, JUnit y Cucumber.
+                    Backend con Spring Security y JPA/Hibernate en
+                    arquitecturas de microservicios.
+                  </p>
+                  <div class="mt-6 flex gap-10">
+                    <div>
+                      <p class="text-gradient-brand text-5xl leading-none font-bold">
+                        <span data-count-to="100" data-count-suffix="%">0%</span>
+                      </p>
+                      <p class="text-muted-foreground mt-2 text-sm">Cobertura E2E</p>
+                    </div>
+                    <div>
+                      <p class="text-gradient-brand text-5xl leading-none font-bold">
+                        <span data-count-to="90" data-count-suffix="%+">0%+</span>
+                      </p>
+                      <p class="text-muted-foreground mt-2 text-sm">Eficiencia</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article data-pin-panel class="pin-panel w-full">
+                  <p class="text-muted-foreground text-sm font-medium">Certificaciones</p>
+                  <h3 class="mt-1 text-2xl font-bold">Formación continua</h3>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {
+                      [
+                        "MongoDB Basics",
+                        "Database Foundations · Oracle",
+                        "Metodología SCRUM",
+                        "Principios SOLID",
+                        "Estructura de Datos",
+                        "Microservicios con Docker",
+                        "Linux",
+                        "Git & GitHub",
+                      ].map(cert => (
+                        <span class="border-border text-foreground/90 rounded-full border px-3 py-1 text-sm">
+                          {cert}
+                        </span>
+                      ))
+                    }
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-muted mt-10 h-1 w-full overflow-hidden rounded-full">
+          <div data-pin-progress class="pin-progress-bar bg-gradient-brand h-full w-full"></div>
+        </div>
+      </section>
+
+      <!-- ========================= PROYECTOS (draggable) ========================= -->
+      <section id="proyectos" class="border-border border-t py-16 sm:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-accent text-sm font-semibold tracking-widest uppercase" data-reveal>
+              Trabajo reciente
+            </p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" data-reveal>
+              Proyectos
+            </h2>
+          </div>
+          <p class="text-muted-foreground text-sm" data-reveal>
+            ↔ Arrastra las tarjetas
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            projects.map((project, i) => {
+              const Tag = project.href ? "a" : "div";
+              return (
+                <div data-reveal style={`--reveal-delay: ${(i % 4) * 0.08}s`}>
+                  <Tag
+                    href={project.href ?? undefined}
+                    data-rot={project.rot}
+                    class:list={[
+                      "drag-card surface-card block h-full p-5",
+                      { "hover:border-accent": !!project.href },
+                    ]}
+                  >
+                    <p class="text-accent text-xs font-semibold tracking-wide uppercase">
+                      {project.tag}
+                    </p>
+                    <h3 class="mt-2 text-lg font-bold">{project.title}</h3>
+                    <p class="text-muted-foreground mt-2 text-sm">
+                      {project.description}
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                      {project.stack.map(s => (
+                        <span class="bg-muted text-foreground/80 rounded-full px-2 py-0.5 text-xs">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                    {project.href && (
+                      <span class="text-accent mt-4 inline-flex items-center gap-1 text-sm font-medium">
+                        Leer más
+                        <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
+                      </span>
+                    )}
+                  </Tag>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      {
+        featuredPosts.length > 0 && (
+          <section
+            id="featured"
+            class:list={[
+              "border-border border-t py-16 sm:py-24",
+            ]}
+          >
+            <p class="text-accent text-sm font-semibold tracking-widest uppercase" data-reveal>
+              Artículos
+            </p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" data-reveal>
+              {t.home.featured}
+            </h2>
+            <ul class="mt-8">
+              {featuredPosts.map(data => (
+                <Card variant="h3" {...data} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        recentPosts.length > 0 && (
+          <section id="recent-posts" class="pt-4 pb-16">
+            <h2 class="text-2xl font-semibold tracking-wide">
+              {t.home.recentPosts}
+            </h2>
+            <ul>
+              {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+                <Card variant="h3" {...data} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="my-8 text-center">
+        <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+          {t.home.allPosts}
+          <IconArrowRight class="inline-block rtl:-rotate-180" />
+        </LinkButton>
+      </div>
     </div>
   </main>
   <Footer />
 </Layout>
 
 <script>
+  import "@/scripts/home";
+
   document.addEventListener("astro:page-load", () => {
     const indexLayout = (document.querySelector("#main-content") as HTMLElement)
       ?.dataset;

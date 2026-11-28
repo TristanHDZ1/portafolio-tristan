@@ -3,9 +3,9 @@ import { getCollection } from "astro:content";
 import { fontData, experimental_getFontFileURL } from "astro:assets";
 import satori from "satori";
 import sharp from "sharp";
-import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
-import { getPostSlug } from "@/utils/getPostPaths";
-import config from "@/config";
+import { getFontPathByWeight } from "@/infrastructure/utils/getFontPathByWeight";
+import { getPostSlug } from "@/infrastructure/utils/getPostPaths";
+import config from "@/infrastructure/config";
 
 export async function getStaticPaths() {
   if (!config.features.dynamicOgImage) {

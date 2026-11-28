@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import config from "@/config";
+import config from "@/infrastructure/config";
 
 export const BLOG_PATH = "src/content/posts";
 

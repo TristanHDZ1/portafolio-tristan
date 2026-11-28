@@ -8,11 +8,11 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import Card from "@/components/Card.astro";
 import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
-import { getUniqueTags } from "@/utils/getUniqueTags";
-import { getSortedPosts } from "@/utils/getSortedPosts";
-import { slugifyAll } from "@/utils/slugify";
-import { useTranslations } from "@/i18n";
-import config from "@/config";
+import { getUniqueTags } from "@/infrastructure/utils/getUniqueTags";
+import { getSortedPosts } from "@/infrastructure/utils/getSortedPosts";
+import { slugifyAll } from "@/infrastructure/utils/slugify";
+import { useTranslations } from "@/infrastructure/i18n";
+import config from "@/infrastructure/config";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const posts = await getCollection("posts", ({ data }) => !data.draft);

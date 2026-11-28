@@ -2,8 +2,8 @@ import type { APIRoute } from "astro";
 import satori from "satori";
 import sharp from "sharp";
 import { fontData, experimental_getFontFileURL } from "astro:assets";
-import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
-import config from "@/config";
+import { getFontPathByWeight } from "@/infrastructure/utils/getFontPathByWeight";
+import config from "@/infrastructure/config";
 
 export const GET: APIRoute = async context => {
   const fonts = fontData["--font-google-sans-code"];

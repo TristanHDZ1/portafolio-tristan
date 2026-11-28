@@ -1,7 +1,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { BLOG_PATH } from "@/content.config";
 import { slugifyStr } from "./slugify";
-import config from "@/config";
+import config from "@/infrastructure/config";
 
 function getPostPathSegments(filePath: string | undefined): string[] {
   return (

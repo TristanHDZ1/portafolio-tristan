@@ -2,9 +2,9 @@
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
-import { getAssetPath } from "@/utils/withBase";
-import config from "@/config";
+import { resolveDefaultOgImagePath } from "@/infrastructure/utils/resolveDefaultOgImagePath";
+import { getAssetPath } from "@/infrastructure/utils/withBase";
+import config from "@/infrastructure/config";
 import "@/styles/global.css";
 
 type Props = {
@@ -34,7 +34,7 @@ const rssHref = getRelativeLocaleUrl(
 <html
   dir={site.dir ?? "ltr"}
   lang={Astro.currentLocale ?? site.lang}
-  class="overflow-y-scroll scroll-smooth"
+  class="no-js overflow-y-scroll scroll-smooth"
 >
   <head>
     <meta charset="UTF-8" />
@@ -109,6 +109,7 @@ const rssHref = getRelativeLocaleUrl(
         const root = document.firstElementChild;
         root?.setAttribute("data-theme", theme);
         root?.classList.toggle("dark", theme === "dark");
+        root?.classList.remove("no-js");
         // Expose value so theme.ts can skip re-detection.
         window.__theme = { value: theme };
       })();

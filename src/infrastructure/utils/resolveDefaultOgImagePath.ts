@@ -1,4 +1,4 @@
-import type { ResolvedAstroPaperConfig } from "@/types/config";
+import type { ResolvedAstroPaperConfig } from "@/core/ports/config";
 import { getAssetPath } from "./withBase";
 
 const publicFiles = import.meta.glob("/public/*", { eager: false });

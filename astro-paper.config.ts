@@ -1,8 +1,8 @@
-import { defineAstroPaperConfig } from "./src/types/config";
+import { defineAstroPaperConfig } from "./src/core/ports/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://tu-sitio.vercel.app/",
+    url: "https://portafolio-tristan-lake.vercel.app/",
     title: "Portafolio | Tristan Javier",
     description: "Blog y Portafolio de programación enfocado en QA Automation y Desarrollo Backend.",
     author: "Tristan Javier Cruz Hernandez",
