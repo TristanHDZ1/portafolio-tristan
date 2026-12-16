@@ -152,6 +152,8 @@ print(respuesta.usage.prompt_tokens, respuesta.usage.completion_tokens)
 
 Un prompt con todo el historial de una conversación larga, o un documento completo pegado sin resumir, puede multiplicar el costo por 10 o 20 sin que el usuario note nada distinto en la respuesta. Define límites de tokens por request y trunca o resume el contexto cuando sea necesario.
 
+Todo esto habla de un solo agente respondiendo una pregunta. Cuando el problema es más grande —construir una funcionalidad completa, no solo responder— vale la pena coordinar varios agentes con roles fijos en vez de uno que haga de todo. Documenté cómo lo hice, con un panel en tiempo real incluido, en [un equipo de 5 agentes en Claude Code](/posts/equipo-de-agentes-claude-code/equipo-de-agentes-claude-code/).
+
 ## Recursos oficiales
 
 - [OpenAI API Documentation](https://platform.openai.com/docs) — referencia completa de la API, modelos y precios.
