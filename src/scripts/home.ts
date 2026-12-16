@@ -77,67 +77,6 @@ function initCounters(): Cleanup {
   return () => observer.disconnect();
 }
 
-function initPinnedTimeline(): Cleanup {
-  const wrapper = document.querySelector<HTMLElement>("[data-pin-wrapper]");
-  if (!wrapper) return () => {};
-
-  const panels = Array.from(wrapper.querySelectorAll<HTMLElement>("[data-pin-panel]"));
-  const dots = Array.from(wrapper.querySelectorAll<HTMLElement>("[data-pin-dot]"));
-  const progressBar = wrapper.querySelector<HTMLElement>("[data-pin-progress]");
-  if (panels.length === 0) return () => {};
-
-  // Below the breakpoint, or with reduced motion requested, keep the
-  // accessible static baseline (see portfolio.css) and skip pinning.
-  if (prefersReducedMotion() || window.innerWidth < 768) {
-    return () => {};
-  }
-
-  wrapper.style.height = `${panels.length * 100}svh`;
-  wrapper.classList.add("is-pinned");
-  panels[0].classList.add("is-active");
-  let activeIndex = 0;
-  let ticking = false;
-
-  function update() {
-    ticking = false;
-    const rect = wrapper!.getBoundingClientRect();
-    const total = rect.height - window.innerHeight;
-    const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
-    const progress = total > 0 ? scrolled / total : 0;
-    const index = Math.min(panels.length - 1, Math.floor(progress * panels.length));
-
-    if (index !== activeIndex) {
-      activeIndex = index;
-      panels.forEach((p, i) => p.classList.toggle("is-active", i === index));
-      dots.forEach((d, i) => d.classList.toggle("text-foreground", i === index));
-      panels[index]
-        .querySelectorAll<HTMLElement>("[data-count-to]")
-        .forEach(animateCount);
-    }
-    if (progressBar) {
-      progressBar.style.setProperty("--pin-progress", String(Math.min(progress, 1)));
-    }
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
-
-  return () => {
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onScroll);
-    wrapper.classList.remove("is-pinned");
-    wrapper.style.height = "";
-  };
-}
-
 /* -------------------------- Draggable project rail -------------------------- */
 function initRail(): Cleanup {
   const rail = document.querySelector<HTMLElement>("[data-rail]");
@@ -151,6 +90,7 @@ function initRail(): Cleanup {
   let lastT = 0;
   let velocity = 0;
   let momentumFrame = 0;
+  let grabbedCard: HTMLElement | null = null;
 
   function onPointerDown(e: PointerEvent) {
     cancelAnimationFrame(momentumFrame);
@@ -163,6 +103,9 @@ function initRail(): Cleanup {
     velocity = 0;
     rail!.classList.add("is-dragging");
     rail!.setPointerCapture(e.pointerId);
+
+    grabbedCard = (e.target as HTMLElement).closest<HTMLElement>(".rail-card");
+    grabbedCard?.classList.add("is-grabbed");
   }
 
   function onPointerMove(e: PointerEvent) {
@@ -189,6 +132,8 @@ function initRail(): Cleanup {
     if (!dragging) return;
     dragging = false;
     rail!.classList.remove("is-dragging");
+    grabbedCard?.classList.remove("is-grabbed");
+    grabbedCard = null;
     if (moved) {
       const suppressClick = (ev: MouseEvent) => {
         ev.preventDefault();
@@ -208,6 +153,7 @@ function initRail(): Cleanup {
 
   return () => {
     cancelAnimationFrame(momentumFrame);
+    grabbedCard?.classList.remove("is-grabbed");
     rail.removeEventListener("pointerdown", onPointerDown);
     rail.removeEventListener("pointermove", onPointerMove);
     rail.removeEventListener("pointerup", onPointerUp);
@@ -323,7 +269,6 @@ function init() {
   cleanups.push(
     initReveal(),
     initCounters(),
-    initPinnedTimeline(),
     initRail(),
     initPhotoTilt(),
     initPhotoParallax(),

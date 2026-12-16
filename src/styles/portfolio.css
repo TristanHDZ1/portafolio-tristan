@@ -243,12 +243,30 @@
 .rail-card {
   transition:
     border-color 0.25s ease,
-    transform 0.25s var(--ease-out);
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
 }
 
 .rail-card:hover {
   @apply border-foreground/30;
   transform: translateY(-2px);
+}
+
+.rail-card:active {
+  transform: scale(0.97);
+}
+
+/* Set on the specific card under the pointer while the rail is being
+   dragged — the "pick it up" feedback the hover/active states alone
+   don't give, since dragging moves the whole rail, not one card. */
+.rail-card.is-grabbed {
+  @apply border-accent/60;
+  transform: translateY(-4px) scale(1.03) rotate(-1deg);
+  box-shadow: 0 20px 36px -16px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease;
+  cursor: grabbing;
 }
 
 /* ===== Reveal-on-scroll (used sparingly — see index.astro) ===== */
@@ -264,57 +282,6 @@
 [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-}
-
-/* ===== Pinned timeline =====
-   Baseline (no JS, reduced motion, narrow viewport): panels are plain
-   stacked, fully visible sections — a perfectly valid, accessible layout.
-   Enhanced (.is-pinned, added by JS only when it can run the scrubbed
-   version): the stage becomes sticky and panels cross-fade as you scroll
-   through the wrapper's extra height. */
-.pin-wrapper {
-  position: relative;
-}
-
-.pin-panel {
-  opacity: 1;
-  transform: none;
-}
-
-.pin-wrapper.is-pinned .pin-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.pin-wrapper.is-pinned .pin-panel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
-  pointer-events: none;
-}
-
-.pin-wrapper.is-pinned .pin-panel.is-active {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.pin-progress-bar {
-  transform: scaleX(var(--pin-progress, 0));
-  transform-origin: left;
-  transition: transform 0.1s linear;
 }
 
 /* ===== Reduced motion & no-JS fallbacks ===== */
@@ -349,11 +316,4 @@
 
 .no-js [data-menu-in] {
   opacity: 1;
-}
-
-.no-js .pin-panel {
-  opacity: 1;
-  transform: none;
-  position: static;
-  pointer-events: auto;
 }

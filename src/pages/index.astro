@@ -10,6 +10,7 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/infrastructure/utils/getSortedPosts";
+import { getPostUrl } from "@/infrastructure/utils/getPostPaths";
 import { useTranslations } from "@/infrastructure/i18n";
 import config from "@/infrastructure/config";
 import { stack, skillGroups, competencies } from "@/core/profile";
@@ -26,6 +27,11 @@ const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
+
+const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const postsThisWeek = sortedPosts.filter(
+  ({ data }) => Date.now() - data.pubDatetime.getTime() <= ONE_WEEK_MS
+);
 ---
 
 <Layout>
@@ -144,14 +150,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
         <div class="grid gap-10 lg:grid-cols-[1fr_320px]">
           <div>
             <h2 class="text-2xl font-semibold tracking-tight" data-reveal>Perfil</h2>
-            <p class="mt-5 max-w-prose text-balance" data-reveal style="--reveal-delay: .06s">
-              Ingeniero en Computación egresado de la UNAM (FES Aragón),
-              promedio <strong>9.0/10</strong>, con más de
-              <strong>2 años de experiencia</strong> construyendo y probando
-              servicios backend en producción. Mi base en QA es mi ventaja
-              como desarrollador: escribo código esperando que se pruebe, y
-              uso <strong>agentes de IA</strong> y prompts estructurados para
-              acelerar el desarrollo sin bajar el estándar de calidad.
+            <p class="mt-5 text-balance" data-reveal style="--reveal-delay: .06s">
+              Ingeniero en Computación egresado de la UNAM (FES Aragón), promedio <strong>9.0/10</strong>,
+              con más de <strong>2 años de experiencia</strong> construyendo y probando servicios backend
+              en producción. Mi base en QA es mi ventaja como desarrollador: escribo código esperando que
+              se pruebe, y uso <strong>agentes de IA</strong> y prompts estructurados para acelerar el
+              desarrollo sin bajar el estándar de calidad.
             </p>
 
             <div class="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -213,84 +217,121 @@ const homePath = getRelativeLocaleUrl(locale, "");
         </div>
       </section>
 
-      <!-- ========================= TRAYECTORIA (pinned) ========================= -->
+      <!-- ========================= NOVEDADES DE LA SEMANA ========================= -->
+      {
+        postsThisWeek.length > 0 && (
+          <section class="border-border border-t py-16 sm:py-24">
+            <h2 class="text-2xl font-semibold tracking-tight" data-reveal>
+              Novedades de la semana
+            </h2>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              {postsThisWeek.map((entry, i) => (
+                <a
+                  href={getPostUrl(entry.id, entry.filePath, locale)}
+                  data-reveal
+                  style={`--reveal-delay: ${i * 0.08}s`}
+                  class="group surface-card border-accent/40 hover:border-accent block p-5 transition-colors"
+                >
+                  <span class="bg-accent text-accent-foreground rounded-full px-2 py-0.5 text-[10px] font-semibold">
+                    Nuevo
+                  </span>
+                  <h3 class="group-hover:text-accent mt-2 font-medium transition-colors">
+                    {entry.data.title}
+                  </h3>
+                  <p class="text-muted-foreground mt-2 text-sm">{entry.data.description}</p>
+                  <span class="link-underline mt-4 inline-block text-sm font-medium">
+                    Leer post
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <!-- ========================= TRAYECTORIA ========================= -->
       <section id="trayectoria" class="border-border border-t py-16 sm:py-24">
         <h2 class="text-2xl font-semibold tracking-tight" data-reveal>Trayectoria</h2>
 
-        <div class="pin-wrapper mt-10" data-pin-wrapper>
-          <div class="pin-stage">
-            <div class="grid w-full gap-8 lg:grid-cols-[3rem_1fr]">
-              <div class="flex gap-4 lg:flex-col" aria-hidden="true">
-                <span data-pin-dot class="text-foreground font-mono text-sm transition-colors">01</span>
-                <span data-pin-dot class="text-muted-foreground font-mono text-sm transition-colors">02</span>
-                <span data-pin-dot class="text-muted-foreground font-mono text-sm transition-colors">03</span>
+        <div class="relative mt-12 space-y-14 sm:pl-16">
+          <div
+            class="bg-border absolute top-1 bottom-1 left-[15px] hidden w-px sm:block"
+            aria-hidden="true"
+          ></div>
+
+          <article class="relative" data-reveal>
+            <span
+              class="border-border bg-background text-muted-foreground font-mono absolute -left-16 hidden size-8 items-center justify-center rounded-full border text-xs sm:flex"
+              aria-hidden="true"
+            >
+              01
+            </span>
+            <p class="text-muted-foreground font-mono text-sm">Ago 2022 — 2026</p>
+            <h3 class="mt-1 text-xl font-semibold">Ingeniería en Computación · UNAM</h3>
+            <p class="text-muted-foreground mt-3 max-w-md">
+              FES Aragón. Formación en desarrollo de software robusto, arquitectura backend, patrones de
+              diseño y estándares de calidad. Proyecto destacado: E-Commerce Vintage.
+            </p>
+            <p class="text-accent font-mono mt-6 text-4xl leading-none font-semibold">
+              <span data-count-to="9" data-count-suffix=".0">0.0</span>
+            </p>
+            <p class="text-muted-foreground mt-2 text-sm">Promedio general</p>
+          </article>
+
+          <article class="relative" data-reveal style="--reveal-delay: .08s">
+            <span
+              class="border-border bg-background text-muted-foreground font-mono absolute -left-16 hidden size-8 items-center justify-center rounded-full border text-xs sm:flex"
+              aria-hidden="true"
+            >
+              02
+            </span>
+            <p class="text-muted-foreground font-mono text-sm">Nov 2023 — Presente</p>
+            <h3 class="mt-1 text-xl font-semibold">Software Developer · Dicio.ai</h3>
+            <p class="text-muted-foreground mt-3 max-w-md">
+              Backend construido desde cero — autenticación, credenciales cifradas, persistencia — y
+              framework de automatización E2E que mantiene todo confiable en producción, acelerado con
+              agentes de IA.
+            </p>
+            <div class="mt-6 flex gap-10">
+              <div>
+                <p class="text-accent font-mono text-4xl leading-none font-semibold">
+                  ~<span data-count-to="40" data-count-suffix="%">0%</span>
+                </p>
+                <p class="text-muted-foreground mt-2 text-sm">Menos tiempo de regresión</p>
               </div>
-
-              <div class="relative min-h-[18rem]">
-                <article data-pin-panel class="pin-panel w-full">
-                  <p class="text-muted-foreground font-mono text-sm">Ago 2022 — 2026</p>
-                  <h3 class="mt-1 text-xl font-semibold">Ingeniería en Computación · UNAM</h3>
-                  <p class="text-muted-foreground mt-3 max-w-md">
-                    FES Aragón. Formación en desarrollo de software robusto,
-                    arquitectura backend, patrones de diseño y estándares de
-                    calidad. Proyecto destacado: E-Commerce Vintage.
-                  </p>
-                  <p class="text-accent font-mono mt-6 text-4xl leading-none font-semibold">
-                    <span data-count-to="9" data-count-suffix=".0">0.0</span>
-                  </p>
-                  <p class="text-muted-foreground mt-2 text-sm">Promedio general</p>
-                </article>
-
-                <article data-pin-panel class="pin-panel w-full">
-                  <p class="text-muted-foreground font-mono text-sm">Nov 2023 — Presente</p>
-                  <h3 class="mt-1 text-xl font-semibold">Software Developer · Dicio.ai</h3>
-                  <p class="text-muted-foreground mt-3 max-w-md">
-                    Backend construido desde cero — autenticación,
-                    credenciales cifradas, persistencia — y framework de
-                    automatización E2E que mantiene todo confiable en
-                    producción, acelerado con agentes de IA.
-                  </p>
-                  <div class="mt-6 flex gap-10">
-                    <div>
-                      <p class="text-accent font-mono text-4xl leading-none font-semibold">
-                        ~<span data-count-to="40" data-count-suffix="%">0%</span>
-                      </p>
-                      <p class="text-muted-foreground mt-2 text-sm">Menos tiempo de regresión</p>
-                    </div>
-                    <div>
-                      <p class="text-accent font-mono text-4xl leading-none font-semibold">
-                        <span data-count-to="80" data-count-suffix="%+">0%+</span>
-                      </p>
-                      <p class="text-muted-foreground mt-2 text-sm">Cobertura unitaria</p>
-                    </div>
-                  </div>
-                </article>
-
-                <article data-pin-panel class="pin-panel w-full">
-                  <p class="text-muted-foreground font-mono text-sm">Certificaciones</p>
-                  <h3 class="mt-1 text-xl font-semibold">Formación continua</h3>
-                  <p class="text-muted-foreground font-mono mt-4 max-w-lg text-sm leading-relaxed">
-                    {
-                      [
-                        "MongoDB Basics",
-                        "Database Foundations · Oracle",
-                        "Metodología SCRUM",
-                        "Principios SOLID",
-                        "Estructura de Datos",
-                        "Microservicios con Docker",
-                        "Linux",
-                        "Git & GitHub",
-                      ].join("  ·  ")
-                    }
-                  </p>
-                </article>
+              <div>
+                <p class="text-accent font-mono text-4xl leading-none font-semibold">
+                  <span data-count-to="80" data-count-suffix="%+">0%+</span>
+                </p>
+                <p class="text-muted-foreground mt-2 text-sm">Cobertura unitaria</p>
               </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="bg-border mt-10 h-px w-full overflow-hidden">
-          <div data-pin-progress class="pin-progress-bar bg-foreground h-full w-full"></div>
+          <article class="relative" data-reveal style="--reveal-delay: .16s">
+            <span
+              class="border-border bg-background text-muted-foreground font-mono absolute -left-16 hidden size-8 items-center justify-center rounded-full border text-xs sm:flex"
+              aria-hidden="true"
+            >
+              03
+            </span>
+            <p class="text-muted-foreground font-mono text-sm">Certificaciones</p>
+            <h3 class="mt-1 text-xl font-semibold">Formación continua</h3>
+            <p class="text-muted-foreground font-mono mt-4 max-w-lg text-sm leading-relaxed">
+              {
+                [
+                  "MongoDB Basics",
+                  "Database Foundations · Oracle",
+                  "Metodología SCRUM",
+                  "Principios SOLID",
+                  "Estructura de Datos",
+                  "Microservicios con Docker",
+                  "Linux",
+                  "Git & GitHub",
+                ].join("  ·  ")
+              }
+            </p>
+          </article>
         </div>
       </section>
 
