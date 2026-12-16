@@ -47,6 +47,74 @@
   }
 }
 
+/* ===== Typing hero name =====
+   The full name is always in the DOM (SEO, no-JS, screen readers); JS
+   clears it and types it back in once, then this blinking cursor sits at
+   the caret until the next word boundary disables it. */
+[data-typing] {
+  border-right: 2px solid var(--accent);
+  animation: type-caret 0.85s steps(1) infinite;
+}
+
+[data-typing].is-done {
+  border-right-color: transparent;
+  animation: none;
+}
+
+@keyframes type-caret {
+  0%,
+  100% {
+    border-color: var(--accent);
+  }
+  50% {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-typing] {
+    border-right: none;
+    animation: none;
+  }
+}
+
+/* ===== Fullscreen mobile menu =====
+   Links stagger in with the same spring-ish entrance as the hero, only
+   once the menu actually opens (gated by [data-open] from the header
+   script), not on page load. Scoped below `sm`: at that breakpoint the
+   same list is always-visible horizontal nav, never an overlay. */
+@media (max-width: 639.98px) {
+  [data-menu-in] {
+    opacity: 0;
+  }
+
+  [data-open] [data-menu-in] {
+    animation: hero-in 0.45s var(--ease-out) forwards;
+    animation-delay: calc(var(--menu-step, 0) * 55ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-menu-in] {
+      opacity: 1;
+      animation: none;
+    }
+  }
+}
+
+/* ===== Hero portrait parallax =====
+   A very small scroll-linked drift + scale, applied by JS as inline
+   custom properties while the hero is in view. */
+[data-photo-parallax] {
+  transform: translateY(var(--parallax-y, 0px)) scale(var(--parallax-scale, 1));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-photo-parallax] {
+    transform: none;
+  }
+}
+
 /* ===== Underline-draw links =====
    One consistent device for every inline text link: the underline grows
    in from the left on hover/focus instead of just appearing. */
@@ -164,9 +232,15 @@
   scroll-snap-type: none;
 }
 
-.rail-card {
+/* The reveal wrapper is the actual scroll-snap flex item; the surface
+   card inside it owns its own hover transform, so the two never fight
+   over the same `transform`/`transition` shorthand. */
+.rail-slot {
   scroll-snap-align: start;
   flex: 0 0 auto;
+}
+
+.rail-card {
   transition:
     border-color 0.25s ease,
     transform 0.25s var(--ease-out);
@@ -266,6 +340,15 @@
 .no-js [data-hero-in] {
   opacity: 1;
   animation: none;
+}
+
+.no-js [data-typing] {
+  border-right: none;
+  animation: none;
+}
+
+.no-js [data-menu-in] {
+  opacity: 1;
 }
 
 .no-js .pin-panel {

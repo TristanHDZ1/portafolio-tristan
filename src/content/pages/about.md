@@ -1,28 +1,32 @@
 ---
 title: "Sobre mí"
-description: "CV de Tristan Javier Cruz Hernández — Ingeniero de software especializado en QA Automation y Desarrollo Backend."
+description: "CV de Tristan Javier Cruz Hernández — Software Engineer especializado en Backend, Automatización de Pruebas y Agentes de IA."
 ---
 
 **Tristan Javier Cruz Hernández**
 Ixtapaluca, Edo. Méx. · [cruz.hernandez.javier40@gmail.com](mailto:cruz.hernandez.javier40@gmail.com) · [LinkedIn](https://www.linkedin.com/in/tristan-javier-cruz-hernandez-330217284/)
 
-Ingeniero de software en formación, especializado en **QA Automation** y **Desarrollo Backend**. Trabajo con Java, Spring Boot y herramientas de pruebas automatizadas para construir software confiable, con un enfoque fuerte en documentación y trazabilidad.
+Software Engineer con más de 2 años de experiencia construyendo servicios backend y la automatización de pruebas que los mantiene confiables en producción. Ingeniero en Computación egresado de la UNAM (promedio 9.0/10). Mi base en QA es mi ventaja como desarrollador: escribo código esperando que se pruebe, y sé dónde tienden a fallar los sistemas.
 
 ## Experiencia laboral
 
-**Tester en Dicio** — Diciembre 2023 – Abril 2026
+**Software Developer — Backend & Test Automation** · Dicio.ai
+Noviembre 2023 — Presente · Home office, híbrido
 
-- Implementación de soluciones backend para control de dispositivos y servicios, integrando Spring Security con BCrypt para protección de identidad y garantizando integridad de datos con JPA/Hibernate en arquitecturas de microservicios.
-- Automatización de pruebas E2E con Serenity BDD, JUnit y Cucumber, alcanzando **100% de cobertura** en todos los proyectos de sistemas desarrollados. Reportes detallados con Serenity Report para trazabilidad y análisis en tiempo real.
-- Stack: Java 17/21, Serenity BDD, Cucumber, Gherkin, AWS (entornos volátiles), Gitea, Docker (CI/CD en progreso). Testing con Postman y Bruno para consumo y análisis de comportamiento de APIs.
-- Mejora de eficiencia: automatizaciones con **90%+ de eficiencia**, reduciendo tiempos de validación manual y facilitando la identificación de regresiones.
-- Detección de defectos tanto a nivel usuario (Happy Path y Negative Testing) como en automatizaciones E2E, colaborando con desarrolladores en la resolución rápida de incidencias.
-- Análisis de APIs con y sin documentación oficial, usando Swagger y FastAPI. Capacitación continua al equipo en nuevas metodologías de prueba y estándares de calidad.
+Construyo y mantengo servicios backend y la automatización de pruebas que los mantiene confiables en producción.
+
+- **Backend desde cero**: diseñé un servicio backend completo para gestionar dispositivos y servicios, incluyendo autenticación de usuarios, almacenamiento cifrado de credenciales y persistencia de datos.
+- **Framework de automatización E2E**: construí un framework de pruebas end-to-end para frontend y backend que **redujo el tiempo de pruebas de regresión en ~40%**.
+- **CI/CD**: integré pruebas automatizadas al pipeline de CI para que cada cambio se valide antes de llegar a producción, alcanzando **80%+ de cobertura de pruebas unitarias** en mis proyectos de API.
+- **Prevención de fallos en producción**: detecté fallas de integración antes del release diseñando, documentando y validando APIs REST, y rastreando problemas en logs, registros de base de datos y respuestas de API.
+- **Desarrollo acelerado con IA**: uso agentes de IA y prompts estructurados para generar código, escenarios de prueba y datos de prueba más rápido, revisando críticamente cada resultado antes de integrarlo. Uno de mis agentes lee historias de usuario y especificaciones de API, genera pruebas, las ejecuta y reporta fallas automáticamente.
+- **Prácticas de equipo**: mejoré los procesos del equipo mediante code reviews en pull requests, documentación técnica y capacitación a compañeros en herramientas y buenas prácticas de testing.
+- Trabajo en un equipo ágil Scrum, participando en planning, dailies y retrospectivas.
 
 ## Formación académica
 
 **Ingeniería en Computación** — UNAM, FES Aragón
-Agosto 2022 – Presente · Octavo semestre en curso · Promedio general **9.0**
+Agosto 2022 — 2026 · Egresado · Promedio general **9.0/10**
 
 Formación en desarrollo de software robusto, arquitectura backend, patrones de diseño y estándares de calidad.
 
@@ -32,18 +36,19 @@ Formación en desarrollo de software robusto, arquitectura backend, patrones de 
 
 - **Lenguajes de programación**: Java 17/21 (Spring Boot últimas versiones), Python (automatización y scripting), JavaScript (ES6+, integración frontend/backend).
 - **Testing y automatización**: Serenity BDD, Cucumber, Gherkin, JUnit, Selenium WebDriver. Enfoque BDD para validación completa de requerimientos en frontend y backend.
+- **IA aplicada al desarrollo**: agentes de IA y prompt engineering para generar código, pruebas y datos de prueba, con revisión crítica de cada resultado antes de integrarlo.
 - **APIs y testing**: Postman, Bruno, Swagger, FastAPI. Consumo, análisis y validación de APIs con y sin documentación oficial.
-- **Infraestructura y DevOps**: AWS (entornos volátiles), Docker (containerización e implementación CI/CD en progreso), Gitea.
+- **Infraestructura y DevOps**: Docker, CI/CD, AWS (entornos volátiles), Gitea.
 - **Frameworks y arquitectura**: Spring Boot, Spring Security, JPA/Hibernate, Microservicios. Git/GitHub a nivel intermedio.
 - **Bases de datos**: MySQL (relacional), conceptos básicos en MongoDB (NoSQL). Administración con SQL y persistencia vía JPA.
-- **Metodologías ágiles**: Scrum, gestión del SDLC mediante Monday. Generación y análisis de reportes técnicos.
+- **Metodologías ágiles**: Scrum — planning, dailies, retrospectivas.
 - **Linux**: comandos de administración y gestión de recursos a nivel usuario.
 
 ## Competencias clave
 
-- **Comunicación asertiva y colaboración**: capacidad para transmitir ideas técnicas de forma clara y efectiva, con participación activa en el intercambio de conocimiento del equipo.
-- **Resolución de problemas y pensamiento analítico**: enfoque proactivo para identificar cuellos de botella en código, APIs y procesos, proponiendo soluciones eficientes y escalables.
-- **Adaptabilidad y aprendizaje continuo**: facilidad para integrar nuevas tecnologías, frameworks y metodologías de forma autodidacta, incluso sin documentación oficial.
+- **Calidad desde el diseño**: escribo código esperando que se pruebe. Mi base en QA me ayuda a anticipar dónde tienden a fallar los sistemas antes de que lleguen a producción.
+- **Desarrollo acelerado con IA**: construyo agentes de IA y prompts estructurados para generar código, pruebas y datos de prueba más rápido, revisando cada resultado de forma crítica antes de integrarlo.
+- **Aprendizaje autodidacta**: integro tecnologías y metodologías nuevas por mi cuenta, incluso sin documentación oficial, y documento lo aprendido para el equipo.
 - **Documentación técnica**: gestión y creación de documentación detallada que optimiza la trazabilidad de procesos y agiliza la transferencia de conocimiento en el equipo.
 
 ## Cursos y certificaciones
@@ -59,4 +64,6 @@ Formación en desarrollo de software robusto, arquitectura backend, patrones de 
 
 ---
 
-¿Buscas colaborar en un proyecto o tienes una vacante en mente? Puedes contactarme por [correo](mailto:cruz.hernandez.javier40@gmail.com) o conectar en [LinkedIn](https://www.linkedin.com/in/tristan-javier-cruz-hernandez-330217284/).
+Busco un rol de desarrollo donde pueda hacerme cargo de features de punta a punta y sumar valor desde el primer día. Puedes contactarme por [correo](mailto:cruz.hernandez.javier40@gmail.com) o conectar en [LinkedIn](https://www.linkedin.com/in/tristan-javier-cruz-hernandez-330217284/).
+
+*"Obsession beats talent."*

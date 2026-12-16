@@ -15,12 +15,12 @@ export const projects: readonly Project[] = [
     href: null,
   },
   {
-    title: "QA Automation · Dicio",
+    title: "Backend & Test Automation · Dicio.ai",
     tag: "Experiencia profesional",
     rot: 3,
     description:
-      "Automatización E2E con Serenity BDD, Cucumber y JUnit, alcanzando 100% de cobertura y reportes en tiempo real con Serenity Report.",
-    stack: ["Serenity BDD", "Cucumber", "JUnit", "Spring Security"],
+      "Backend construido desde cero (autenticación, credenciales cifradas, persistencia) y framework de automatización E2E que redujo el tiempo de regresión ~40%, con 80%+ de cobertura unitaria integrada en CI.",
+    stack: ["Java", "Spring Boot", "Serenity BDD", "CI/CD"],
     href: null,
   },
   {

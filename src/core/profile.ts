@@ -29,6 +29,8 @@ export const stack: readonly string[] = [
   "Git",
   "Linux",
   "Scrum",
+  "CI/CD",
+  "AI Agents",
 ];
 
 export const skillGroups: readonly SkillGroup[] = [
@@ -45,30 +47,30 @@ export const skillGroups: readonly SkillGroup[] = [
     items: ["Postman", "Bruno", "Swagger", "FastAPI"],
   },
   {
-    title: "DevOps & Infra",
-    items: ["AWS (entornos volátiles)", "Docker", "Gitea"],
+    title: "DevOps & CI/CD",
+    items: ["Docker", "CI/CD", "AWS (entornos volátiles)", "Gitea"],
   },
   {
     title: "Frameworks & Arquitectura",
     items: ["Spring Boot", "Spring Security", "JPA/Hibernate", "Microservicios"],
   },
   {
-    title: "Bases de datos",
-    items: ["MySQL", "MongoDB (básico)"],
+    title: "IA aplicada al desarrollo",
+    items: ["Agentes de IA", "Prompt Engineering", "Generación de tests con IA"],
   },
 ];
 
 export const competencies: readonly Competency[] = [
   {
-    title: "Comunicación asertiva",
-    body: "Transmito ideas técnicas con claridad y facilito el intercambio de conocimiento dentro del equipo.",
+    title: "Calidad desde el diseño",
+    body: "Escribo código esperando que se pruebe. Mi base en QA me ayuda a anticipar dónde tienden a fallar los sistemas antes de que lleguen a producción.",
   },
   {
-    title: "Pensamiento analítico",
-    body: "Identifico cuellos de botella en código, APIs y procesos, y propongo soluciones eficientes y escalables.",
+    title: "Desarrollo acelerado con IA",
+    body: "Construyo agentes de IA y prompts estructurados para generar código, pruebas y datos de prueba más rápido, revisando cada resultado antes de integrarlo.",
   },
   {
-    title: "Aprendizaje continuo",
-    body: "Integro tecnologías y metodologías nuevas de forma autodidacta, incluso sin documentación oficial.",
+    title: "Aprendizaje autodidacta",
+    body: "Integro tecnologías y metodologías nuevas por mi cuenta, incluso sin documentación oficial, y documento lo aprendido para el equipo.",
   },
 ];

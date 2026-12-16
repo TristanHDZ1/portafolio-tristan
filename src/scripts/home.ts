@@ -147,12 +147,20 @@ function initRail(): Cleanup {
   let moved = false;
   let startX = 0;
   let startScroll = 0;
+  let lastX = 0;
+  let lastT = 0;
+  let velocity = 0;
+  let momentumFrame = 0;
 
   function onPointerDown(e: PointerEvent) {
+    cancelAnimationFrame(momentumFrame);
     dragging = true;
     moved = false;
     startX = e.clientX;
     startScroll = rail!.scrollLeft;
+    lastX = e.clientX;
+    lastT = performance.now();
+    velocity = 0;
     rail!.classList.add("is-dragging");
     rail!.setPointerCapture(e.pointerId);
   }
@@ -162,6 +170,19 @@ function initRail(): Cleanup {
     const dx = e.clientX - startX;
     if (Math.abs(dx) > 4) moved = true;
     rail!.scrollLeft = startScroll - dx;
+
+    const now = performance.now();
+    const dt = now - lastT;
+    if (dt > 0) velocity = (e.clientX - lastX) / dt;
+    lastX = e.clientX;
+    lastT = now;
+  }
+
+  function flingMomentum() {
+    velocity *= 0.94;
+    if (Math.abs(velocity) < 0.02) return;
+    rail!.scrollLeft -= velocity * 16;
+    momentumFrame = requestAnimationFrame(flingMomentum);
   }
 
   function onPointerUp(e: PointerEvent) {
@@ -175,6 +196,7 @@ function initRail(): Cleanup {
         rail!.removeEventListener("click", suppressClick, true);
       };
       rail!.addEventListener("click", suppressClick, true);
+      if (!prefersReducedMotion()) flingMomentum();
     }
     rail!.releasePointerCapture(e.pointerId);
   }
@@ -185,6 +207,7 @@ function initRail(): Cleanup {
   rail.addEventListener("pointercancel", onPointerUp);
 
   return () => {
+    cancelAnimationFrame(momentumFrame);
     rail.removeEventListener("pointerdown", onPointerDown);
     rail.removeEventListener("pointermove", onPointerMove);
     rail.removeEventListener("pointerup", onPointerUp);
@@ -221,6 +244,76 @@ function initPhotoTilt(): Cleanup {
   };
 }
 
+/* --------------------------------- Typing hero -------------------------------- */
+function initTyping(): Cleanup {
+  const el = document.querySelector<HTMLElement>("[data-typing]");
+  if (!el) return () => {};
+
+  if (prefersReducedMotion()) {
+    el.classList.add("is-done");
+    return () => {};
+  }
+
+  const fullText = el.textContent?.trim() ?? "";
+  el.textContent = "";
+  let i = 0;
+  let cancelled = false;
+  const CHAR_DELAY = 45;
+  const START_DELAY = 550; // let the fade-in wrapper settle first
+
+  function typeNext() {
+    if (cancelled) return;
+    if (i <= fullText.length) {
+      el!.textContent = fullText.slice(0, i);
+      i++;
+      window.setTimeout(typeNext, CHAR_DELAY);
+    } else {
+      el!.classList.add("is-done");
+    }
+  }
+
+  const startTimer = window.setTimeout(typeNext, START_DELAY);
+
+  return () => {
+    cancelled = true;
+    window.clearTimeout(startTimer);
+    el.textContent = fullText;
+    el.classList.add("is-done");
+  };
+}
+
+/* ------------------------------ Portrait parallax ------------------------------ */
+function initPhotoParallax(): Cleanup {
+  const el = document.querySelector<HTMLElement>("[data-photo-parallax]");
+  if (!el || prefersReducedMotion()) return () => {};
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const rect = el!.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const progress = Math.min(
+      Math.max((vh - rect.top) / (vh + rect.height), 0),
+      1
+    );
+    el!.style.setProperty("--parallax-y", `${(progress - 0.5) * 24}px`);
+    el!.style.setProperty("--parallax-scale", `${1 + progress * 0.04}`);
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  update();
+
+  return () => window.removeEventListener("scroll", onScroll);
+}
+
 function teardown() {
   cleanups.splice(0).forEach(fn => fn());
 }
@@ -232,7 +325,9 @@ function init() {
     initCounters(),
     initPinnedTimeline(),
     initRail(),
-    initPhotoTilt()
+    initPhotoTilt(),
+    initPhotoParallax(),
+    initTyping()
   );
 }
 

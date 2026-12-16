@@ -13,19 +13,21 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 const { title, description, ...props } = data;
 ---
 
-<li class="group surface-card hover:border-foreground/30 my-4 p-5 transition-colors">
-  <a
-    href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-foreground group-hover:text-accent inline-block text-lg font-medium transition-colors",
-      "underline-offset-4",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
-  </a>
-  <Datetime {...props} />
-  <p class="text-muted-foreground mt-1">{description}</p>
+<li class="my-4" data-reveal>
+  <div class="group surface-card hover:border-foreground/30 p-5 transition-colors">
+    <a
+      href={getPostUrl(id, filePath, Astro.currentLocale)}
+      class:list={[
+        "text-foreground group-hover:text-accent inline-block text-lg font-medium transition-colors",
+        "underline-offset-4",
+        "focus-visible:no-underline focus-visible:underline-offset-0",
+      ]}
+    >
+      <Heading transition:name={toTransitionName(id)}>
+        {title}
+      </Heading>
+    </a>
+    <Datetime {...props} />
+    <p class="text-muted-foreground mt-1">{description}</p>
+  </div>
 </li>

@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://portafolio-tristan-lake.vercel.app/",
     title: "Portafolio | Tristan Javier",
-    description: "Blog y Portafolio de programación enfocado en QA Automation y Desarrollo Backend.",
+    description: "Blog y Portafolio de Tristan Javier — Software Engineer enfocado en Backend, Automatización de Pruebas y Agentes de IA.",
     author: "Tristan Javier Cruz Hernandez",
     ogImage: "default-og.jpg",
     lang: "es",
