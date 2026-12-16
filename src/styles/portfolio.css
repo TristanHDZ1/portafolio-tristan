@@ -1,4 +1,4 @@
-/* ===== Wide container for homepage showcase sections ===== */
+/* ===== Containers ===== */
 @utility max-w-wide {
   @apply max-w-6xl;
 }
@@ -7,77 +7,103 @@
   @apply max-w-wide mx-auto w-full px-4 sm:px-6;
 }
 
-/* ===== Gradient text / surfaces ===== */
-@utility text-gradient-brand {
-  background-image: var(--gradient-brand);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gradient-brand {
-  background-image: var(--gradient-brand);
-}
-
 @utility surface-card {
-  @apply bg-surface border-border rounded-2xl border;
+  @apply bg-surface border-border rounded-lg border;
 }
 
-/* ===== Reveal-on-scroll ===== */
-[data-reveal] {
+/* ===== Easing tokens =====
+   A single considered "spring" curve, used everywhere something responds
+   to a press or a hover — a slight overshoot instead of a flat ease-out. */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== Hero entrance =====
+   The one orchestrated, non-user-triggered moment on the page: name, role,
+   copy, actions and portrait stagger in on load. Everything else below the
+   fold is static — motion elsewhere only answers a scroll or a pointer. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-hero-in] {
   opacity: 0;
-  transform: translateY(28px);
+  animation: hero-in 0.7s var(--ease-out) forwards;
+  animation-delay: calc(var(--hero-step, 0) * 90ms + 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-in] {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ===== Underline-draw links =====
+   One consistent device for every inline text link: the underline grows
+   in from the left on hover/focus instead of just appearing. */
+@utility link-underline {
+  position: relative;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.3s var(--ease-out);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ===== Buttons — flat fill or quiet outline, spring press ===== */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium;
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0s);
-  will-change: opacity, transform;
+    transform 0.25s var(--ease-spring),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+.btn:active {
+  transform: scale(0.96);
 }
 
-/* ===== Ambient gradient glow (hero background) ===== */
-.ambient-glow {
-  position: absolute;
-  inset: -20% -10% auto -10%;
-  height: 140%;
-  background: radial-gradient(
-      45% 35% at 20% 15%,
-      color-mix(in srgb, var(--accent) 35%, transparent) 0%,
-      transparent 100%
-    ),
-    radial-gradient(
-      40% 35% at 85% 30%,
-      color-mix(in srgb, var(--accent-2) 30%, transparent) 0%,
-      transparent 100%
-    );
-  filter: blur(40px);
-  pointer-events: none;
-  animation: ambient-drift 18s ease-in-out infinite alternate;
+@utility btn-solid {
+  @apply btn bg-foreground text-background;
 }
 
-@keyframes ambient-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(2%, 3%, 0) scale(1.05);
-  }
+.btn-solid:hover {
+  opacity: 0.85;
+}
+
+@utility btn-outline {
+  @apply btn border-border text-foreground border;
+}
+
+.btn-outline:hover {
+  @apply border-foreground/40;
+}
+
+/* ===== Status dot (no ping animation — a single steady mark) ===== */
+@utility status-dot {
+  @apply bg-accent inline-block size-1.5 rounded-full;
 }
 
 /* ===== Tech stack marquee ===== */
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 32s linear infinite;
-}
-
-.marquee-group:hover ~ .marquee-track,
-.marquee-group:hover {
-  animation-play-state: paused;
+  animation: marquee-scroll 38s linear infinite;
 }
 
 .marquee-wrap:hover .marquee-track {
@@ -110,21 +136,60 @@
   );
 }
 
-/* ===== Draggable project cards ===== */
-.drag-card {
-  touch-action: none;
-  cursor: grab;
-  user-select: none;
-  transition:
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s ease;
+/* ===== Portrait — subtle cursor-aware tilt, the one playful detail ===== */
+.photo-tilt {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.4s var(--ease-out);
+  will-change: transform;
 }
 
-.drag-card.is-dragging {
+/* ===== Project rail — drag-to-scroll, no rotation gimmicks ===== */
+.rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail.is-dragging {
   cursor: grabbing;
-  transition: none;
-  box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--accent) 35%, black 15%);
-  z-index: 30;
+  scroll-snap-type: none;
+}
+
+.rail-card {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.rail-card:hover {
+  @apply border-foreground/30;
+  transform: translateY(-2px);
+}
+
+/* ===== Reveal-on-scroll (used sparingly — see index.astro) ===== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ===== Pinned timeline =====
@@ -159,7 +224,7 @@
   justify-content: center;
   align-items: flex-start;
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(16px);
   transition:
     opacity 0.5s ease,
     transform 0.5s ease;
@@ -185,13 +250,10 @@
     transform: none;
     transition: none;
   }
-  .ambient-glow {
-    animation: none;
-  }
   .marquee-track {
     animation: none;
   }
-  .drag-card {
+  .photo-tilt {
     transition: none;
   }
 }
@@ -199,6 +261,11 @@
 .no-js [data-reveal] {
   opacity: 1;
   transform: none;
+}
+
+.no-js [data-hero-in] {
+  opacity: 1;
+  animation: none;
 }
 
 .no-js .pin-panel {

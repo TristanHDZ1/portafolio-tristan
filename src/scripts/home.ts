@@ -1,7 +1,8 @@
-// Homepage-only interactions: reveal-on-scroll, pinned timeline and
-// draggable project cards. Re-initialized after Astro View Transitions
-// swaps the DOM (`astro:page-load`), and torn down beforehand so we never
-// double-bind listeners across navigations.
+// Homepage-only interactions: a scroll-triggered reveal for the few spots
+// that use it, the pinned "Trayectoria" timeline, the draggable project
+// rail, and a subtle cursor-tilt on the portrait. Re-initialized after
+// Astro View Transitions swaps the DOM (`astro:page-load`), and torn down
+// beforehand so we never double-bind listeners across navigations.
 
 type Cleanup = () => void;
 const cleanups: Cleanup[] = [];
@@ -30,11 +31,7 @@ function initReveal(): Cleanup {
     { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
   );
 
-  els.forEach((el, i) => {
-    el.style.setProperty("--reveal-delay", `${Math.min(i % 4, 3) * 0.08}s`);
-    observer.observe(el);
-  });
-
+  els.forEach(el => observer.observe(el));
   return () => observer.disconnect();
 }
 
@@ -45,7 +42,7 @@ function animateCount(el: HTMLElement) {
 
   const target = Number(el.dataset.countTo ?? "0");
   const suffix = el.dataset.countSuffix ?? "";
-  const duration = 1100;
+  const duration = 1000;
   const start = performance.now();
 
   function tick(now: number) {
@@ -112,7 +109,7 @@ function initPinnedTimeline(): Cleanup {
     if (index !== activeIndex) {
       activeIndex = index;
       panels.forEach((p, i) => p.classList.toggle("is-active", i === index));
-      dots.forEach((d, i) => d.classList.toggle("bg-accent", i === index));
+      dots.forEach((d, i) => d.classList.toggle("text-foreground", i === index));
       panels[index]
         .querySelectorAll<HTMLElement>("[data-count-to]")
         .forEach(animateCount);
@@ -141,70 +138,87 @@ function initPinnedTimeline(): Cleanup {
   };
 }
 
-/* ------------------------------ Draggable cards ---------------------------- */
-function initDraggableCards(): Cleanup {
-  const cards = Array.from(document.querySelectorAll<HTMLElement>(".drag-card"));
-  const teardowns: Cleanup[] = [];
+/* -------------------------- Draggable project rail -------------------------- */
+function initRail(): Cleanup {
+  const rail = document.querySelector<HTMLElement>("[data-rail]");
+  if (!rail) return () => {};
 
-  cards.forEach(card => {
-    const baseRot = card.dataset.rot ?? "0";
-    card.style.setProperty("--base-rot", `${baseRot}deg`);
-    card.style.transform = `rotate(${baseRot}deg)`;
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startScroll = 0;
 
-    let startX = 0;
-    let startY = 0;
-    let dragging = false;
-    let moved = false;
+  function onPointerDown(e: PointerEvent) {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startScroll = rail!.scrollLeft;
+    rail!.classList.add("is-dragging");
+    rail!.setPointerCapture(e.pointerId);
+  }
 
-    function onPointerDown(e: PointerEvent) {
-      if (e.button !== undefined && e.button !== 0) return;
-      dragging = true;
-      moved = false;
-      startX = e.clientX;
-      startY = e.clientY;
-      card.classList.add("is-dragging");
-      card.setPointerCapture(e.pointerId);
+  function onPointerMove(e: PointerEvent) {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    rail!.scrollLeft = startScroll - dx;
+  }
+
+  function onPointerUp(e: PointerEvent) {
+    if (!dragging) return;
+    dragging = false;
+    rail!.classList.remove("is-dragging");
+    if (moved) {
+      const suppressClick = (ev: MouseEvent) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        rail!.removeEventListener("click", suppressClick, true);
+      };
+      rail!.addEventListener("click", suppressClick, true);
     }
+    rail!.releasePointerCapture(e.pointerId);
+  }
 
-    function onPointerMove(e: PointerEvent) {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.hypot(dx, dy) > 6) moved = true;
-      const extraRot = Math.max(-12, Math.min(12, dx / 8));
-      card.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${Number(baseRot) + extraRot}deg)`;
-    }
+  rail.addEventListener("pointerdown", onPointerDown);
+  rail.addEventListener("pointermove", onPointerMove);
+  rail.addEventListener("pointerup", onPointerUp);
+  rail.addEventListener("pointercancel", onPointerUp);
 
-    function onPointerUp(e: PointerEvent) {
-      if (!dragging) return;
-      dragging = false;
-      card.classList.remove("is-dragging");
-      card.style.transform = `rotate(${baseRot}deg)`;
-      if (moved) {
-        const suppressClick = (ev: MouseEvent) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          card.removeEventListener("click", suppressClick, true);
-        };
-        card.addEventListener("click", suppressClick, true);
-      }
-      card.releasePointerCapture(e.pointerId);
-    }
+  return () => {
+    rail.removeEventListener("pointerdown", onPointerDown);
+    rail.removeEventListener("pointermove", onPointerMove);
+    rail.removeEventListener("pointerup", onPointerUp);
+    rail.removeEventListener("pointercancel", onPointerUp);
+  };
+}
 
-    card.addEventListener("pointerdown", onPointerDown);
-    card.addEventListener("pointermove", onPointerMove);
-    card.addEventListener("pointerup", onPointerUp);
-    card.addEventListener("pointercancel", onPointerUp);
+/* ------------------------------ Portrait tilt ------------------------------ */
+function initPhotoTilt(): Cleanup {
+  const photo = document.querySelector<HTMLElement>("[data-photo-tilt]");
+  if (!photo || prefersReducedMotion() || window.matchMedia("(pointer: coarse)").matches) {
+    return () => {};
+  }
 
-    teardowns.push(() => {
-      card.removeEventListener("pointerdown", onPointerDown);
-      card.removeEventListener("pointermove", onPointerMove);
-      card.removeEventListener("pointerup", onPointerUp);
-      card.removeEventListener("pointercancel", onPointerUp);
-    });
-  });
+  function onMove(e: MouseEvent) {
+    const rect = photo!.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    photo!.style.setProperty("--tilt-y", `${px * 8}deg`);
+    photo!.style.setProperty("--tilt-x", `${-py * 8}deg`);
+  }
 
-  return () => teardowns.forEach(fn => fn());
+  function onLeave() {
+    photo!.style.setProperty("--tilt-y", "0deg");
+    photo!.style.setProperty("--tilt-x", "0deg");
+  }
+
+  photo.addEventListener("mousemove", onMove);
+  photo.addEventListener("mouseleave", onLeave);
+
+  return () => {
+    photo.removeEventListener("mousemove", onMove);
+    photo.removeEventListener("mouseleave", onLeave);
+  };
 }
 
 function teardown() {
@@ -217,7 +231,8 @@ function init() {
     initReveal(),
     initCounters(),
     initPinnedTimeline(),
-    initDraggableCards()
+    initRail(),
+    initPhotoTilt()
   );
 }
 

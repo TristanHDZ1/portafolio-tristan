@@ -60,12 +60,28 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Geist",
+      cssVariable: "--font-geist",
       provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
+      fallbacks: [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif",
+      ],
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      // satori (used to render og.png / post social images) can only parse
+      // woff/ttf, not woff2 — keep this order so it always finds one.
+      formats: ["woff", "ttf"],
+    },
+    {
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      provider: fontProviders.google(),
+      fallbacks: ["ui-monospace", "SFMono-Regular", "monospace"],
+      weights: [400, 500, 600],
+      styles: ["normal"],
       formats: ["woff", "ttf"],
     },
   ],

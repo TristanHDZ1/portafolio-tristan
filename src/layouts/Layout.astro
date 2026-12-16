@@ -46,9 +46,13 @@ const rssHref = getRelativeLocaleUrl(
 
     <!-- Font -->
     <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
+      cssVariable="--font-geist"
+      preload={[
+        { subset: "latin", weight: 400, style: "normal" },
+        { subset: "latin", weight: 600, style: "normal" },
+      ]}
     />
+    <Font cssVariable="--font-geist-mono" />
 
     <!-- Primary meta -->
     <title>{title}</title>
@@ -118,7 +122,7 @@ const rssHref = getRelativeLocaleUrl(
     <ClientRouter />
   </head>
   <body
-    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    class="bg-background font-sans text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col antialiased"
   >
     <slot />
     <script>

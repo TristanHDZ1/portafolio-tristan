@@ -13,12 +13,12 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 const { title, description, ...props } = data;
 ---
 
-<li class="group surface-card my-6 p-5 transition-colors hover:border-accent">
+<li class="group surface-card hover:border-foreground/30 my-4 p-5 transition-colors">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
     class:list={[
       "text-foreground group-hover:text-accent inline-block text-lg font-medium transition-colors",
-      "decoration-dashed underline-offset-4 hover:underline",
+      "underline-offset-4",
       "focus-visible:no-underline focus-visible:underline-offset-0",
     ]}
   >

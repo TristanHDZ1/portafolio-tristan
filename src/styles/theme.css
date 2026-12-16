@@ -3,40 +3,37 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-surface: var(--surface);
-  --font-app: var(--font-google-sans-code);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-app: var(--font-geist);
 }
 
-/* Light theme values */
+/* Light theme — warm paper + ink, one signal-blue accent used sparingly */
 :root,
 [data-theme="light"] {
-  --background: #f7fafc;
-  --foreground: #0b1324;
-  --accent: #0284c7;
-  --accent-2: #0d9488;
+  --background: #fbfbfa;
+  --foreground: #111113;
+  --accent: #2f5cff;
   --accent-foreground: #ffffff;
-  --muted: #eef2f6;
-  --muted-foreground: #5b6679;
-  --border: #e1e7ef;
+  --muted: #f1f1ef;
+  --muted-foreground: #68686f;
+  --border: #e6e6e3;
   --surface: #ffffff;
-  --gradient-brand: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
 }
 
-/* Dark theme values */
+/* Dark theme — near-black ink, same single accent, lightened for contrast */
 [data-theme="dark"] {
-  --background: #070b14;
-  --foreground: #e9eef5;
-  --accent: #38bdf8;
-  --accent-2: #34d399;
-  --accent-foreground: #04121a;
-  --muted: #121a2b;
-  --muted-foreground: #8b96ab;
-  --border: #1d2740;
-  --surface: #0d1526;
-  --gradient-brand: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+  --background: #101012;
+  --foreground: #f2f2f0;
+  --accent: #6b8cff;
+  --accent-foreground: #0a0a0c;
+  --muted: #19191c;
+  --muted-foreground: #9a9aa0;
+  --border: #252528;
+  --surface: #151517;
 }
