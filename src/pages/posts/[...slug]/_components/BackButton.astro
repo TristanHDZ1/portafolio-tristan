@@ -34,6 +34,12 @@ const t = useTranslations(locale);
     if (backUrl && backButton) {
       backButton.href = backUrl;
     }
+
+    // Returning to the homepage should land back where the visitor left
+    // it (see src/scripts/home.ts), not at the top of the page.
+    backButton?.addEventListener("click", () => {
+      sessionStorage.setItem("restoreHomeScroll", "1");
+    });
   }
 
   document.addEventListener("astro:page-load", updateGoBackUrl);

@@ -260,6 +260,27 @@ function initPhotoParallax(): Cleanup {
   return () => window.removeEventListener("scroll", onScroll);
 }
 
+/* ------------------------- Scroll position memory ------------------------- */
+// Remembers where on the homepage the visitor was, so the post page's
+// "go back" link can return them there instead of always landing at the top.
+const SCROLL_KEY = "homeScrollY";
+const RESTORE_FLAG = "restoreHomeScroll";
+
+function initScrollMemory(): Cleanup {
+  if (sessionStorage.getItem(RESTORE_FLAG)) {
+    sessionStorage.removeItem(RESTORE_FLAG);
+    const y = Number(sessionStorage.getItem(SCROLL_KEY) ?? "0");
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+  }
+
+  function saveScroll() {
+    sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+  }
+
+  window.addEventListener("scroll", saveScroll, { passive: true });
+  return () => window.removeEventListener("scroll", saveScroll);
+}
+
 function teardown() {
   cleanups.splice(0).forEach(fn => fn());
 }
@@ -272,7 +293,8 @@ function init() {
     initRail(),
     initPhotoTilt(),
     initPhotoParallax(),
-    initTyping()
+    initTyping(),
+    initScrollMemory()
   );
 }
 

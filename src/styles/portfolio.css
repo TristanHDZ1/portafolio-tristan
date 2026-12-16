@@ -187,6 +187,12 @@
   }
 }
 
+/* Same auto-scroll mechanic as the stack marquee, slowed way down —
+   there's more to look at per item, and nothing to read in a hurry. */
+.marquee-track-gallery {
+  animation-duration: 95s;
+}
+
 .marquee-fade {
   -webkit-mask-image: linear-gradient(
     90deg,

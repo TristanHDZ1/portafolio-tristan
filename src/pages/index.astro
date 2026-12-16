@@ -11,22 +11,68 @@ import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/infrastructure/utils/getSortedPosts";
 import { getPostUrl } from "@/infrastructure/utils/getPostPaths";
-import { useTranslations } from "@/infrastructure/i18n";
 import config from "@/infrastructure/config";
 import { stack, skillGroups, competencies } from "@/core/profile";
 import { projects } from "@/core/projects";
 import profilePhoto from "@/assets/images/profile/tristan-profile.jpg";
+import marNadando from "@/assets/images/gallery/mar-nadando.jpg";
+import unconditionalSurrender from "@/assets/images/gallery/unconditional-surrender-san-diego.jpg";
+import leonZoo from "@/assets/images/gallery/leon-zoo-san-diego.jpg";
+import figurasPrehispanicas from "@/assets/images/gallery/figuras-prehispanicas.jpg";
+import torreLatinoamericana from "@/assets/images/gallery/torre-latinoamericana-pegaso.jpg";
+import mascaraToro from "@/assets/images/gallery/mascara-toro-show.jpg";
+import casetaSalvavidas from "@/assets/images/gallery/caseta-salvavidas-la-jolla.jpg";
+import estatuaKobe from "@/assets/images/gallery/estatua-kobe-bryant.jpg";
+import volcanNevado from "@/assets/images/gallery/volcan-nevado.jpg";
+import perroLuzRoja from "@/assets/images/gallery/perro-luz-roja.jpg";
+import disneylandPartners from "@/assets/images/gallery/disneyland-partners.jpg";
 
 const { socials, posts: postsConfig } = config;
 
 const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
+
+const galleryPhotos = [
+  { src: marNadando, alt: "Nadando en el mar, foto en blanco y negro." },
+  {
+    src: unconditionalSurrender,
+    alt: "Escultura Unconditional Surrender en San Diego.",
+  },
+  {
+    src: leonZoo,
+    alt: "Escultura de león en la entrada del Zoológico de San Diego.",
+  },
+  {
+    src: figurasPrehispanicas,
+    alt: "Figuras prehispánicas iluminadas en rojo.",
+  },
+  {
+    src: torreLatinoamericana,
+    alt: "Torre Latinoamericana y escultura de Pegaso, Ciudad de México.",
+  },
+  {
+    src: mascaraToro,
+    alt: "Actuación con máscara de toro en un espectáculo.",
+  },
+  {
+    src: casetaSalvavidas,
+    alt: "Caseta de salvavidas en La Jolla, con lobos marinos al fondo.",
+  },
+  { src: estatuaKobe, alt: "Estatua de Kobe Bryant en L.A. Live." },
+  {
+    src: volcanNevado,
+    alt: "Volcán nevado visto desde la ciudad.",
+    wide: true,
+  },
+  { src: perroLuzRoja, alt: "Mi perro bajo luz roja." },
+  {
+    src: disneylandPartners,
+    alt: "Estatua Partners y el castillo en Disneyland.",
+  },
+];
 
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const postsThisWeek = sortedPosts.filter(
@@ -377,29 +423,65 @@ const postsThisWeek = sortedPosts.filter(
         </div>
       </section>
 
-      {
-        featuredPosts.length > 0 && (
-          <section id="featured" class="border-border border-t py-16 sm:py-24">
-            <h2 class="text-2xl font-semibold tracking-tight">
-              {t.home.featured}
-            </h2>
-            <ul class="mt-6">
-              {featuredPosts.map(data => (
-                <Card variant="h3" {...data} />
-              ))}
-            </ul>
-          </section>
-        )
-      }
+      <!-- ========================= FUERA DEL CÓDIGO ========================= -->
+      <section id="fuera-del-codigo" class="border-border border-t py-16 sm:py-24">
+        <h2 class="text-2xl font-semibold tracking-tight" data-reveal>Fuera del código</h2>
+        <p class="mt-5 max-w-xl text-balance" data-reveal style="--reveal-delay: .06s">
+          Cuando no estoy programando, me gusta viajar y tomar fotografías —casi todas las
+          de esta galería son de mis propios viajes—, nadar, tocar piano y casi siempre
+          tengo música de fondo. Aquí está mi{" "}
+          <a
+            href="https://open.spotify.com/user/12129985613?si=1f6b9caa271f4ec3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline font-medium"
+          >
+            perfil de Spotify
+          </a>.
+        </p>
+      </section>
+    </div>
 
+    <!-- ===================== GALERÍA (marquee de fotos) ===================== -->
+    <section
+      class="border-border bg-muted/30 marquee-wrap border-y py-6"
+      aria-label="Galería de fotos personales"
+    >
+      <div class="marquee-fade overflow-hidden">
+        <div class="marquee-track marquee-track-gallery">
+          {
+            [...galleryPhotos, ...galleryPhotos].map((photo, i) => (
+              <div
+                class:list={[
+                  "mx-2.5 shrink-0",
+                  photo.wide ? "w-[360px] sm:w-[440px]" : "w-[230px] sm:w-[270px]",
+                ]}
+                aria-hidden={i >= galleryPhotos.length}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.wide ? 440 : 324}
+                  height={photo.wide ? 330 : 432}
+                  class:list={[
+                    "border-border w-full rounded-lg border object-cover",
+                    photo.wide ? "aspect-[4/3]" : "aspect-[3/4]",
+                  ]}
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="wide-layout">
       {
-        recentPosts.length > 0 && (
-          <section id="recent-posts" class="pt-4 pb-16">
-            <h2 class="text-xl font-semibold tracking-tight">
-              {t.home.recentPosts}
-            </h2>
-            <ul>
-              {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+        sortedPosts.length > 0 && (
+          <section id="recent-posts" class="border-border border-t py-16 sm:py-24">
+            <h2 class="text-2xl font-semibold tracking-tight">Posts recientes</h2>
+            <ul class="mt-6">
+              {sortedPosts.slice(0, postsConfig.perIndex).map(data => (
                 <Card variant="h3" {...data} />
               ))}
             </ul>
@@ -409,7 +491,7 @@ const postsThisWeek = sortedPosts.filter(
 
       <div class="my-8">
         <LinkButton href={getRelativeLocaleUrl(locale, "posts")} class="link-underline text-sm font-medium">
-          {t.home.allPosts}
+          Ver todos los posts
           <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
         </LinkButton>
       </div>
